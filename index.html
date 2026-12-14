@@ -29,9 +29,11 @@
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.78), rgba(15, 118, 110, 0.72)),
+        url("https://www.visitsaudi.com/images/jeddah-waterfront-roshn-two.2e16d0ba.fill-760x570.jpg") center / cover no-repeat;
       color: #fff;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.5rem 1rem 3.2rem;
       text-align: center;
       position: relative;
     }
@@ -50,6 +52,7 @@
       font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 0.3px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
     .nav-actions {
@@ -60,9 +63,10 @@
     }
 
     .btn-admin, .btn-add-open, .btn-pass, .btn-lang, .btn-stats, .btn-io {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.38);
       padding: 0.45rem 0.85rem;
       border-radius: 8px;
       cursor: pointer;
@@ -73,19 +77,28 @@
     }
 
     .btn-admin:hover, .btn-pass:hover, .btn-lang:hover, .btn-stats:hover, .btn-io:hover {
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.65);
     }
 
-    .btn-stats { background: #0284c7; border-color: #38bdf8; }
-    .btn-stats:hover { background: #0369a1; }
-    .btn-io { background: #0d9488; border-color: #5eead4; }
-    .btn-io:hover { background: #0f766e; }
+    .btn-stats { background: rgba(2, 132, 199, 0.85); border-color: #38bdf8; }
+    .btn-stats:hover { background: rgba(3, 105, 161, 0.95); }
+    .btn-io { background: rgba(13, 148, 136, 0.85); border-color: #5eead4; }
+    .btn-io:hover { background: rgba(15, 118, 110, 0.95); }
     .btn-add-open { background: var(--accent); color: #1e293b; border: none; font-weight: 700; }
     .btn-add-open:hover { filter: brightness(1.05); }
     .btn-admin.logged-in { background: #dc2626; border-color: #fca5a5; color: #fff; }
 
-    header h1 { font-size: 1.65rem; margin-bottom: 0.4rem; }
-    header p { font-size: 0.98rem; opacity: 0.92; }
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.96;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
 
     .search-wrapper {
       max-width: 780px;
@@ -497,14 +510,14 @@
         <button class="btn-admin" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 دخول الإدارة</button>
       </div>
     </div>
-    <h1 id="heroTitle">دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، والوظائف</h1>
-    <p id="heroSub">فلترة حسب الحي والقسم، مع بيانات خرائط جوجل للكافيهات والمستشفيات والمدارس والتموينات والمتاجر</p>
+    <h1 id="heroTitle">دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، المطارات، وإيجار السيارات</h1>
+    <p id="heroSub">فلترة حسب الحي والقسم، مع بيانات خرائط جوجل، المطارات، وإيجار السيارات في جدة</p>
   </header>
 
   <div class="search-wrapper">
     <div class="search-box">
       <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="ابحث بالاسم، التخصص، حي في جدة، تموينات، متجر، مدرسة، كافيه، مستشفى أو وظيفة..." oninput="renderDirectory()">
+      <input type="text" id="searchInput" placeholder="ابحث بالاسم، التخصص، حي في جدة، مطار، إيجار سيارات، مدرسة، كافيه أو مستشفى..." oninput="renderDirectory()">
     </div>
   </div>
 
@@ -652,6 +665,8 @@
             <option value="شركات ومؤسسات" id="optCompanies">شركات ومؤسسات</option>
             <option value="مستشفيات وعيادات وصيدليات" id="optMedical">مستشفيات وعيادات وصيدليات</option>
             <option value="خدمات وصيانة" id="optServices">خدمات وصيانة</option>
+            <option value="مطارات" id="optAirports">مطارات</option>
+            <option value="إيجار سيارات" id="optCarRental">إيجار سيارات</option>
             <option value="طوارئ" id="optEmergency">طوارئ</option>
           </select>
         </div>
@@ -797,13 +812,13 @@
         dir: 'rtl',
         langBtn: 'English',
         logo: '📍 دليل جدة',
-        heroTitle: 'دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، والوظائف',
-        heroSub: 'فلترة حسب الحي والقسم، مع بيانات خرائط جوجل للكافيهات والمستشفيات والمدارس والتموينات والمتاجر',
-        searchPlaceholder: 'ابحث بالاسم، التخصص، حي في جدة، تموينات، متجر، مدرسة، كافيه، مستشفى أو وظيفة...',
+        heroTitle: 'دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، المطارات، وإيجار السيارات',
+        heroSub: 'فلترة حسب الحي والقسم، مع بيانات خرائط جوجل، المطارات، وإيجار السيارات في جدة',
+        searchPlaceholder: 'ابحث بالاسم، التخصص، حي في جدة، مطار، إيجار سيارات، مدرسة، كافيه أو مستشفى...',
         waBannerTitle: '📢 هل ترغب في إضافة نشاطك التجاري أو إعلانك في دليل جدة؟',
         waBannerSub: 'تواصل معنا مباشرة عبر واتساب لإرسال بياناتك، وسيتم مراجعتها ونشرها في الدليل في أسرع وقت.',
         waBannerBtnText: 'أرسل بياناتك عبر واتساب',
-        waTemplateMsg: `السلام عليكم، أرغب في إضافة إعلان / مكان جديد في دليل جدة، وهذه هي البيانات:\n\n- الاسم / عنوان الإعلان: \n- القسم (مطعم/تموينات/مدرسة/شركة/وظيفة/مستشفى...): \n- الحي في جدة: \n- التخصص الدقيق: \n- العنوان التفصيلي / الشارع: \n- رابط اللوكيشن (Google Maps): \n- رقم التواصل / الواتساب: \n- مواعيد العمل: \n- الأسعار / تفاصيل إضافية: `,
+        waTemplateMsg: `السلام عليكم، أرغب في إضافة إعلان / مكان جديد في دليل جدة، وهذه هي البيانات:\n\n- الاسم / عنوان الإعلان: \n- القسم (مطعم/تموينات/مدرسة/شركة/وظيفة/مستشفى/مطار/إيجار سيارات): \n- الحي في جدة: \n- التخصص الدقيق: \n- العنوان التفصيلي / الشارع: \n- رابط اللوكيشن (Google Maps): \n- رقم التواصل / الواتساب: \n- مواعيد العمل: \n- الأسعار / تفاصيل إضافية: `,
         analyticsBtn: '📊 الإحصائيات',
         analyticsTitle: '📊 لوحة متابعة الزوار ومشاهدات الإعلانات (خاصة بالإدارة فقط)',
         hideAnalyticsBtn: 'إخفاء اللوحة',
@@ -914,6 +929,8 @@
           'شركات ومؤسسات': '🏢 شركات ومؤسسات',
           'مستشفيات وعيادات وصيدليات': '🏥 مستشفيات وعيادات وصيدليات',
           'خدمات وصيانة': '🛠️ خدمات وصيانة',
+          'مطارات': '✈️ مطارات',
+          'إيجار سيارات': '🚗 إيجار سيارات',
           'طوارئ': '🚨 أرقام الطوارئ'
         },
         catOptions: {
@@ -924,6 +941,8 @@
           'شركات ومؤسسات': 'شركات ومؤسسات',
           'مستشفيات وعيادات وصيدليات': 'مستشفيات وعيادات وصيدليات',
           'خدمات وصيانة': 'خدمات وصيانة',
+          'مطارات': 'مطارات',
+          'إيجار سيارات': 'إيجار سيارات',
           'طوارئ': 'طوارئ'
         }
       },
@@ -931,9 +950,9 @@
         dir: 'ltr',
         langBtn: 'عربي',
         logo: '📍 Jeddah Directory',
-        heroTitle: 'Jeddah Complete Guide: Restaurants, Cafes, Groceries, Schools, Companies, Hospitals & Jobs',
-        heroSub: 'Filter by Jeddah district & category with Google Maps details for cafes, hospitals, schools & stores',
-        searchPlaceholder: 'Search by name, specialty, Jeddah district, grocery, store, school, cafe, hospital or job...',
+        heroTitle: 'Jeddah Complete Guide: Restaurants, Cafes, Groceries, Schools, Companies, Hospitals, Airports & Car Rental',
+        heroSub: 'Filter by Jeddah district & category with Google Maps details, airports, and car rentals in Jeddah',
+        searchPlaceholder: 'Search by name, specialty, Jeddah district, airport, car rental, school, cafe or hospital...',
         waBannerTitle: '📢 Want to add your business or listing to Jeddah Directory?',
         waBannerSub: 'Message us directly on WhatsApp with your details for quick review and publishing.',
         waBannerBtnText: 'Submit via WhatsApp',
@@ -1048,6 +1067,8 @@
           'شركات ومؤسسات': '🏢 Companies',
           'مستشفيات وعيادات وصيدليات': '🏥 Hospitals & Clinics',
           'خدمات وصيانة': '🛠️ Services & Maintenance',
+          'مطارات': '✈️ Airports',
+          'إيجار سيارات': '🚗 Car Rental',
           'طوارئ': '🚨 Emergency'
         },
         catOptions: {
@@ -1058,12 +1079,66 @@
           'شركات ومؤسسات': 'Companies',
           'مستشفيات وعيادات وصيدليات': 'Hospitals & Clinics',
           'خدمات وصيانة': 'Services & Maintenance',
+          'مطارات': 'Airports',
+          'إيجار سيارات': 'Car Rental',
           'طوارئ': 'Emergency'
         }
       }
     };
 
     const initialPlaces = [
+      {
+        "id": 6001,
+        "name": "مطار الملك عبدالعزيز الدولي (King Abdulaziz International Airport - JED)",
+        "category": "مطارات",
+        "district": "عام / جميع الأحياء",
+        "specialty": "مطار دولي وإيجار سيارات ومواصلات",
+        "rating": "",
+        "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
+        "address": "شمال مدينة جدة - طريق المدينة المنورة / المطار",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=King+Abdulaziz+International+Airport+Jeddah",
+        "phone": "920011233",
+        "hours": "24 ساعة",
+        "desc": "المطار الدولي الرئيسي لمدينة جدة؛ يتوفر فيه لوكيشن المطار ومكاتب وصالات إيجار السيارات للقادمين والمغادرين.",
+        "details": "• اللوكيشن: شمال جدة - مطار الملك عبدالعزيز الدولي (JED)\n• إيجار السيارات: تتوفر مكاتب شركات تأجير السيارات في صالات القدوم ومنطقة تأجير السيارات بالمطار (حجز مسبق أو مباشر عند الوصول)\n• خدمات إضافية: مواقف سيارات، قطار الحرمين السريع، سيارات أجرة وتطبيقات نقل",
+        "isFeatured": true,
+        "featuredUntil": "2027-12-31",
+        "views": 0
+      },
+      {
+        "id": 7001,
+        "name": "مكاتب إيجار السيارات - مطار الملك عبدالعزيز الدولي (JED)",
+        "category": "إيجار سيارات",
+        "district": "عام / جميع الأحياء",
+        "specialty": "تأجير سيارات في المطار واستلام وتسليم",
+        "rating": "",
+        "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
+        "address": "مطار الملك عبدالعزيز الدولي - صالات القدوم ومنطقة تأجير السيارات، جدة",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Car+Rental+King+Abdulaziz+International+Airport+Jeddah",
+        "phone": "920011233",
+        "hours": "24 ساعة",
+        "desc": "خدمات إيجار السيارات مباشرة في مطار الملك عبدالعزيز الدولي بجدة للقادمين والمغادرين.",
+        "details": "• استلام وتسليم السيارات في منطقة تأجير السيارات بالمطار\n• خيارات سيارات اقتصادية، سيدان، عائلية، ودفع رباعي\n• يُنصح بالحجز المسبق أو مراجعة مكاتب التأجير في صالة القدوم",
+        "isFeatured": true,
+        "featuredUntil": "2027-12-31",
+        "views": 0
+      },
+      {
+        "id": 7002,
+        "name": "مكاتب إيجار سيارات - أحياء جدة",
+        "category": "إيجار سيارات",
+        "district": "الشرفية",
+        "specialty": "تأجير سيارات يومي وشهري وسنوي في جدة",
+        "rating": "",
+        "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+        "address": "الشرفية وطرق جدة الرئيسية - جدة",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Car+Rental+Al+Sharafeyah+Jeddah",
+        "phone": "0572400831",
+        "hours": "يومياً (فترتان صباحية ومسائية)",
+        "desc": "تأجير سيارات للأفراد والشركات في أحياء جدة مع إمكانية التنسيق للاستلام والتسليم.",
+        "details": "• عقود يومية، أسبوعية، شهرية وللشركات\n• متابعة الصيانة والتأمين بحسب شروط كل مكتب",
+        "views": 0
+      },
       {
         "id": 1797231165884,
         "name": "مطعم عماد سليمان",
@@ -1576,7 +1651,19 @@
       }
     ];
 
-    let places = JSON.parse(localStorage.getItem('dalili_jeddah_v9')) || initialPlaces;
+    const STORAGE_KEY = 'dalili_jeddah_v13';
+    let storedPlaces = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dalili_jeddah_v12') || localStorage.getItem('dalili_jeddah_v11'));
+    let places = storedPlaces || [...initialPlaces];
+
+    if (Array.isArray(storedPlaces)) {
+      const existingIds = new Set(places.map(p => p.id));
+      const missingDefaults = initialPlaces.filter(p => !existingIds.has(p.id));
+      if (missingDefaults.length) {
+        places = [...missingDefaults, ...places];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(places));
+      }
+    }
+
     let currentCategory = 'الكل';
 
     function t() { return i18n[currentLang]; }
@@ -1694,6 +1781,8 @@
       document.getElementById('optCompanies').textContent = tr.catOptions['شركات ومؤسسات'];
       document.getElementById('optMedical').textContent = tr.catOptions['مستشفيات وعيادات وصيدليات'];
       document.getElementById('optServices').textContent = tr.catOptions['خدمات وصيانة'];
+      document.getElementById('optAirports').textContent = tr.catOptions['مطارات'];
+      document.getElementById('optCarRental').textContent = tr.catOptions['إيجار سيارات'];
       document.getElementById('optEmergency').textContent = tr.catOptions['طوارئ'];
       document.getElementById('jobTypeLabel').textContent = tr.jobTypeLabel;
       document.getElementById('optHiring').textContent = tr.optHiring;
@@ -1730,7 +1819,7 @@
 
     function renderCategories() {
       const tr = t();
-      const keys = ['الكل', 'مطاعم وكافيهات', 'تموينات ومتاجر', 'مدارس', 'وظائف', 'شركات ومؤسسات', 'مستشفيات وعيادات وصيدليات', 'خدمات وصيانة', 'طوارئ'];
+      const keys = ['الكل', 'مطاعم وكافيهات', 'تموينات ومتاجر', 'مدارس', 'وظائف', 'شركات ومؤسسات', 'مستشفيات وعيادات وصيدليات', 'خدمات وصيانة', 'مطارات', 'إيجار سيارات', 'طوارئ'];
       document.getElementById('categoriesContainer').innerHTML = keys.map(key => {
         const isActive = currentCategory === key ? 'active' : '';
         const isEmergency = key === 'طوارئ' ? 'emergency-tab' : '';
@@ -1751,7 +1840,7 @@
     function selectJobType(type) { currentJobType = type; updateJobSubfilterVisibility(); renderDirectory(); }
 
     function savePlaces() {
-      try { localStorage.setItem('dalili_jeddah_v9', JSON.stringify(places)); }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(places)); }
       catch (e) { alert("تنبيه: مساحة التخزين في المتصفح ممتلئة بسبب حجم الصور."); }
     }
 
