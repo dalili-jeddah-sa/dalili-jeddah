@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل جدة الشامل | Jeddah Complete Directory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --gold-bg: #fffbeb;
+      --gold-border: #fbbf24;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --whatsapp: #16a34a;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white; padding: 1.5rem 1rem 3rem; text-align: center;
+    }
+
+    .nav-bar {
+      max-width: 1220px; margin: 0 auto 1.2rem; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: 800; }
+    .nav-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-lang {
+      background: #ffffff; color: var(--primary-dark); border: none;
+      padding: 0.48rem 0.95rem; border-radius: 50px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    }
+
+    .btn-admin {
+      background: rgba(255, 255, 255, 0.18); color: white; border: 1px solid rgba(255,255,255,0.4);
+      padding: 0.48rem 0.95rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .btn-admin.logged-in { background: #dc2626; border-color: #dc2626; }
+
+    .btn-pass, .btn-io {
+      background: rgba(15, 23, 42, 0.35); color: white; border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.48rem 0.9rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+
+    .btn-add-open {
+      background: var(--accent); color: #0f172a; border: none;
+      padding: 0.5rem 1.1rem; border-radius: 50px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+
+    header h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 0.4rem; }
+    header p { opacity: 0.9; font-size: 1rem; }
+
+    .search-wrapper { max-width: 820px; margin: -1.75rem auto 1.5rem; padding: 0 1rem; }
+    .search-box {
+      background: var(--surface); border-radius: 50px; padding: 0.5rem 1.25rem;
+      display: flex; align-items: center; box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+      border: 1px solid var(--border);
+    }
+    .search-box input { width: 100%; border: none; outline: none; font-size: 1.05rem; padding: 0.6rem; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 1rem 3rem; }
+    .categories { display: flex; gap: 0.55rem; overflow-x: auto; padding-bottom: 0.75rem; margin-bottom: 0.75rem; }
+    .cat-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: 0.9rem;
+    }
+    .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .cat-btn.emergency-tab.active { background: var(--danger); border-color: var(--danger); }
+
+    .filter-toolbar {
+      display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;
+      background: #ffffff; border: 1px solid var(--border); padding: 0.65rem 0.9rem;
+      border-radius: 12px; margin-bottom: 0.85rem;
+    }
+    .filter-group { display: flex; align-items: center; gap: 0.45rem; flex: 1; min-width: 220px; }
+    .filter-group label { font-size: 0.88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .filter-group select {
+      width: 100%; padding: 0.45rem 0.75rem; border: 1px solid var(--border);
+      border-radius: 8px; background: #f8fafc; font-size: 0.9rem; font-weight: 600;
+    }
+
+    .job-subfilter {
+      display: none; gap: 0.5rem; margin-bottom: 1.1rem; flex-wrap: wrap;
+      background: #f1f5f9; padding: 0.6rem 0.85rem; border-radius: 12px;
+    }
+    .job-subfilter.visible { display: flex; }
+    .job-sub-btn {
+      background: #ffffff; border: 1px solid var(--border); color: var(--text);
+      padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .job-sub-btn.active { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
+
+    .stats-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.92rem; flex-wrap: wrap; gap: 0.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.2rem; }
+
+    .card {
+      background: var(--surface); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.08); }
+
+    .card.featured {
+      background: var(--gold-bg);
+      border: 2px solid var(--gold-border);
+      box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-cover {
+      width: 100%; height: 165px; object-fit: cover; background: #e2e8f0; cursor: pointer;
+    }
+
+    .card-body { padding: 1.15rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+
+    .admin-card-tools {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
+      background: #f1f5f9; padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--border);
+    }
+    .tool-btn {
+      border: none; padding: 0.3rem 0.65rem; border-radius: 6px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-edit { background: #fef3c7; color: #b45309; }
+    .btn-delete { background: #fee2e2; color: #dc2626; }
+
+    .badges-row { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 50px; }
+    .badge.district-badge { background: #e0f2fe; color: #0369a1; }
+    .badge.rating-badge { background: #fef3c7; color: #92400e; }
+    .badge.featured-badge { background: #f59e0b; color: #ffffff; }
+    .badge.emergency { background: #fee2e2; color: var(--danger); }
+    .badge.job-hiring { background: #dbeafe; color: #1d4ed8; }
+    .badge.job-seeking { background: #ede9fe; color: #6d28d9; }
+
+    .card h3 { font-size: 1.15rem; font-weight: 800; cursor: pointer; color: var(--text); }
+    .card h3:hover { color: var(--primary); }
+    .specialty { color: var(--primary); font-weight: 700; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .desc { color: var(--text-muted); font-size: 0.87rem; margin-bottom: 0.75rem; }
+
+    .meta-list {
+      list-style: none; font-size: 0.84rem; color: #334155; margin-bottom: 0.85rem;
+      display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px dashed var(--border); padding-top: 0.6rem;
+    }
+
+    .btn-profile {
+      width: 100%; background: var(--primary); color: white; border: none;
+      padding: 0.52rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; margin-bottom: 0.45rem; transition: background 0.2s;
+    }
+    .btn-profile:hover { background: var(--primary-dark); }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }
+    .action-btn {
+      text-decoration: none; text-align: center; padding: 0.45rem 0.25rem;
+      border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+    }
+    .btn-call { background: #eff6ff; color: #1d4ed8; }
+    .btn-wa { background: #dcfce7; color: var(--whatsapp); }
+    .btn-map { background: #fef3c7; color: #b45309; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: var(--radius); max-width: 580px;
+      width: 100%; padding: 1.5rem; max-height: 92vh; overflow-y: auto; position: relative;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+    .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text-muted); line-height: 1; }
+
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.25rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem;
+    }
+
+    .image-upload-box {
+      background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 0.85rem;
+    }
+    .image-preview-wrap {
+      margin-top: 0.65rem; display: none; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .image-preview-wrap img {
+      width: 110px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .btn-clear-img {
+      background: #fee2e2; color: #dc2626; border: none; padding: 0.35rem 0.7rem;
+      border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+
+    .featured-box {
+      background: #fffbeb; border: 1px solid #fcd34d; padding: 0.85rem; border-radius: 10px; margin-bottom: 0.9rem;
+    }
+    .checkbox-row { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #92400e; cursor: pointer; }
+    .checkbox-row input { width: auto; }
+
+    .submit-btn {
+      width: 100%; background: var(--primary); color: white; border: none;
+      padding: 0.75rem; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+
+    .profile-hero { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem; background: #e2e8f0; }
+    .menu-section {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+      padding: 1rem; margin: 1rem 0; white-space: pre-line; font-size: 0.94rem;
+    }
+    .menu-section h4 { color: #b45309; margin-bottom: 0.5rem; font-size: 1.05rem; }
+
+    .company-section {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
+      padding: 1rem; margin: 1rem 0; white-space: pre-line; font-size: 0.94rem;
+    }
+    .company-section h4 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.05rem; }
+
+    .job-section {
+      background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px;
+      padding: 1rem; margin: 1rem 0; white-space: pre-line; font-size: 0.94rem;
+    }
+    .job-section h4 { color: #5b21b6; margin-bottom: 0.5rem; font-size: 1.05rem; }
+
+    .services-section {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem; margin: 1rem 0; white-space: pre-line; font-size: 0.94rem;
+    }
+    .services-section h4 { color: var(--primary-dark); margin-bottom: 0.5rem; font-size: 1.05rem; }
+
+    .location-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+      padding: 0.85rem 1rem; margin: 0.85rem 0 1rem; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .location-link-btn {
+      background: #15803d; color: white; text-decoration: none;
+      padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+    }
+
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-muted); grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-bar">
+      <div class="logo" id="logoText">📍 دليل جدة</div>
+      <div class="nav-actions">
+        <button class="btn-lang" id="langToggleBtn" onclick="toggleLanguage()">English</button>
+        <button class="btn-add-open" id="adminAddBtn" style="display: none;" onclick="openAddModal()">+ إضافة إعلان / مكان</button>
+        <button class="btn-io" id="adminExportBtn" style="display: none;" onclick="exportDataJSON()">📤 تصدير JSON</button>
+        <button class="btn-io" id="adminImportBtn" style="display: none;" onclick="triggerImportJSON()">📥 استيراد JSON</button>
+        <input type="file" id="importJsonInput" accept="application/json,.json" style="display: none;" onchange="handleImportJSON(event)">
+        <button class="btn-pass" id="adminPassBtn" style="display: none;" onclick="openPasswordModal()">🔑 تغيير الباسورد</button>
+        <button class="btn-admin" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 دخول الإدارة</button>
+      </div>
+    </div>
+    <h1 id="heroTitle">دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، والوظائف</h1>
+    <p id="heroSub">فلترة حسب الحي والقسم، مع بيانات خرائط جوجل للكافيهات والمستشفيات والمدارس والتموينات والمتاجر</p>
+  </header>
+
+  <div class="search-wrapper">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث بالاسم، التخصص، حي في جدة، تموينات، متجر، مدرسة، كافيه، مستشفى أو وظيفة..." oninput="renderDirectory()">
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="categories" id="categoriesContainer"></div>
+
+    <div class="filter-toolbar">
+      <div class="filter-group">
+        <label for="districtFilter" id="districtFilterLabel">🏘️ فلتر أحياء جدة:</label>
+        <select id="districtFilter" onchange="renderDirectory()"></select>
+      </div>
+    </div>
+
+    <div class="job-subfilter" id="jobSubfilter">
+      <button class="job-sub-btn active" id="jobSubAll" onclick="selectJobType('الكل')">الكل</button>
+      <button class="job-sub-btn" id="jobSubHiring" onclick="selectJobType('مطلوب موظف')">📢 مطلوب موظف</button>
+      <button class="job-sub-btn" id="jobSubSeeking" onclick="selectJobType('باحث عن عمل')">🙋 باحث عن عمل</button>
+    </div>
+
+    <div class="stats-bar">
+      <span id="resultsCount">عدد النتائج: 0</span>
+      <div>
+        <span id="adminBadgeText" style="color: #dc2626; font-weight: 700; display: none; margin: 0 10px;">● وضع الإدارة مفعّل</span>
+        <button id="resetBtn" onclick="resetToDefaultList()" style="background:none;border:none;color:var(--primary);cursor:pointer;font-size:0.85rem;text-decoration:underline;">تحديث القائمة الأساسية</button>
+      </div>
+    </div>
+
+    <div class="grid" id="directoryGrid"></div>
+  </main>
+
+  <div class="modal-overlay" id="profileModal" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal" id="profileContent"></div>
+  </div>
+
+  <div class="modal-overlay" id="passwordModal" onclick="if(event.target===this) closePasswordModal()">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="passModalTitle">🔑 تغيير كلمة مرور الإدارة</h2>
+        <button class="close-btn" onclick="closePasswordModal()">&times;</button>
+      </div>
+      <form onsubmit="changeAdminPassword(event)">
+        <div class="form-group">
+          <label id="oldPassLabel">كلمة المرور الحالية *</label>
+          <input type="password" id="oldPasswordInput" required>
+        </div>
+        <div class="form-group">
+          <label id="newPassLabel">كلمة المرور الجديدة *</label>
+          <input type="password" id="newPasswordInput" required minlength="4">
+        </div>
+        <div class="form-group">
+          <label id="confirmPassLabel">تأكيد كلمة المرور الجديدة *</label>
+          <input type="password" id="confirmPasswordInput" required minlength="4">
+        </div>
+        <button type="submit" class="submit-btn" id="savePassBtn">حفظ كلمة المرور الجديدة</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="placeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">إضافة إعلان / مكان جديد</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="placeForm" onsubmit="savePlace(event)">
+        <input type="hidden" id="editPlaceId">
+
+        <div class="featured-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="placeFeatured" onchange="toggleFeaturedDate()">
+            <span id="featuredCheckLabel">⭐ تمييز هذا الإعلان / المكان في أعلى القائمة</span>
+          </label>
+          <div id="featuredDateWrapper" style="display: none; margin-top: 0.6rem;">
+            <label id="featuredUntilLabel" style="font-size: 0.85rem; color: #78350f;">تاريخ انتهاء التمييز:</label>
+            <input type="date" id="placeFeaturedUntil">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="nameLabel">الاسم / عنوان الإعلان *</label>
+          <input type="text" id="placeName" required>
+        </div>
+
+        <div class="form-group">
+          <label id="categoryLabel">القسم *</label>
+          <select id="placeCategory" required onchange="toggleCategoryFields()">
+            <option value="مطاعم وكافيهات" id="optFood">مطاعم وكافيهات</option>
+            <option value="تموينات ومتاجر" id="optGrocery">تموينات ومتاجر</option>
+            <option value="مدارس" id="optSchools">مدارس</option>
+            <option value="وظائف" id="optJobs">وظائف</option>
+            <option value="شركات ومؤسسات" id="optCompanies">شركات ومؤسسات</option>
+            <option value="مستشفيات وعيادات وصيدليات" id="optMedical">مستشفيات وعيادات وصيدليات</option>
+            <option value="خدمات وصيانة" id="optServices">خدمات وصيانة</option>
+            <option value="طوارئ" id="optEmergency">طوارئ</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label id="districtFormLabel">حي جدة *</label>
+          <select id="placeDistrict" required></select>
+        </div>
+
+        <div class="form-group">
+          <label id="specialtyLabel">التخصص الدقيق *</label>
+          <input type="text" id="placeSpecialty" required>
+        </div>
+
+        <div id="jobFieldsGroup" style="display: none; background: #f5f3ff; padding: 0.85rem; border-radius: 10px; border: 1px solid #ddd6fe; margin-bottom: 0.85rem;">
+          <div class="form-group">
+            <label id="jobTypeLabel" style="color: #5b21b6;">نوع الإعلان الوظيفي *</label>
+            <select id="placeJobType">
+              <option value="مطلوب موظف" id="optHiring">📢 مطلوب موظف (إعلان وظيفة)</option>
+              <option value="باحث عن عمل" id="optSeeking">🙋 باحث عن عمل (طلب وظيفة)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label id="jobDetailsLabel" style="color: #5b21b6;">تفاصيل الوظيفة / المؤهلات والخبرات / الراتب</label>
+            <textarea id="placeJobDetails" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div id="companyFieldsGroup" style="display: none; background: #eff6ff; padding: 0.85rem; border-radius: 10px; border: 1px solid #bfdbfe; margin-bottom: 0.85rem;">
+          <div class="form-group">
+            <label id="companySectorLabel" style="color: #1e40af;">مجال الشركة</label>
+            <input type="text" id="placeCompanySector">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label id="companyBranchesLabel" style="color: #1e40af;">عيون الشركة / فروعها ومراكزها الرئيسية</label>
+            <textarea id="placeCompanyBranches" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group" id="menuFormGroup">
+          <label id="menuInputLabel" style="color: #b45309;">📋 قائمة المنيو والأسعار (خاصة بالمطاعم والكافيهات)</label>
+          <textarea id="placeMenu" rows="5"></textarea>
+        </div>
+
+        <div class="form-group" id="detailsFormGroup" style="display: none;">
+          <label id="detailsInputLabel">تفاصيل الخدمات أو المراحل الدراسية أو الأقسام أو الفروع</label>
+          <textarea id="placeDetails" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label id="ratingInputLabel">⭐ تقييم خرائط جوجل (اختياري)</label>
+          <input type="text" id="placeRating" placeholder="مثال: 4.7/5 (12.4K تقييم)">
+        </div>
+
+        <div class="form-group">
+          <label id="imageInputLabel">📷 صورة المكان أو الشعار (من الجهاز أو عبر رابط)</label>
+          <div class="image-upload-box">
+            <input type="file" id="placeImageFile" accept="image/*" onchange="handleImageFileUpload(event)">
+            <div id="imageCompressNote" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem;">
+              يتم تصغير الصورة تلقائياً لتكون خفيفة وسريعة الحفظ.
+            </div>
+            <input type="url" id="placeImage" placeholder="https://..." oninput="syncUrlToPreview()" style="margin-top: 0.5rem;">
+            <div class="image-preview-wrap" id="imagePreviewWrap">
+              <img id="imagePreviewThumb" src="" alt="Preview">
+              <button type="button" class="btn-clear-img" id="clearImgBtn" onclick="clearImageSelection()">حذف الصورة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="addressLabel">العنوان التفصيلي / الشارع *</label>
+          <input type="text" id="placeAddress" required>
+        </div>
+
+        <div class="form-group">
+          <label id="locationInputLabel" style="color: #15803d;">📍 رابط اللوكيشن (Google Maps Link داخل البروفيل)</label>
+          <input type="url" id="placeLocationUrl" placeholder="https://maps.google.com/?q=...">
+        </div>
+
+        <div class="form-group">
+          <label id="phoneLabel">رقم الهاتف / الواتساب *</label>
+          <input type="tel" id="placePhone" required>
+        </div>
+
+        <div class="form-group">
+          <label id="hoursLabel">مواعيد العمل / وقت التواصل</label>
+          <input type="text" id="placeHours">
+        </div>
+
+        <div class="form-group">
+          <label id="descLabel">نبذة مختصرة</label>
+          <input type="text" id="placeDesc">
+        </div>
+
+        <button type="submit" class="submit-btn" id="modalSubmitBtn">حفظ ونشر</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const jeddahDistricts = [
+      "الشرفية",
+      "الحمراء",
+      "الرويس",
+      "السلامة",
+      "الأندلس",
+      "الروضة",
+      "الزهراء",
+      "البغدادية الغربية",
+      "بني مالك",
+      "المساعدية",
+      "السليمانية",
+      "المحمدية",
+      "الشاطئ",
+      "الفيصلية",
+      "البوادي",
+      "عام / جميع الأحياء"
+    ];
+
+    let adminPassword = localStorage.getItem('dalili_admin_password') || "1234";
+    let isAdmin = false;
+    let currentImageData = "";
+    let currentLang = localStorage.getItem('dalili_lang') || 'ar';
+    let currentJobType = 'الكل';
+
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        langBtn: 'English',
+        logo: '📍 دليل جدة',
+        heroTitle: 'دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، والوظائف',
+        heroSub: 'فلترة حسب الحي والقسم، مع بيانات خرائط جوجل للكافيهات والمستشفيات والمدارس والتموينات والمتاجر',
+        searchPlaceholder: 'ابحث بالاسم، التخصص، حي في جدة، تموينات، متجر، مدرسة، كافيه، مستشفى أو وظيفة...',
+        districtFilterLabel: '🏘️ فلتر أحياء جدة:',
+        allDistrictsOption: 'كل أحياء جدة',
+        districtFormLabel: 'حي جدة *',
+        adminLogin: '🔒 دخول الإدارة',
+        adminLogout: '🚪 خروج الإدارة',
+        addPlaceBtn: '+ إضافة إعلان / مكان',
+        exportJsonBtn: '📤 تصدير JSON',
+        importJsonBtn: '📥 استيراد JSON',
+        importSuccess: (n) => `تم استيراد ${n} عنصرًا بنجاح.`,
+        importInvalid: 'ملف JSON غير صالح أو لا يحتوي على قائمة عناصر.',
+        changePassBtn: '🔑 تغيير الباسورد',
+        adminBadge: '● وضع الإدارة مفعّل',
+        resetBtn: 'تحديث القائمة الأساسية',
+        jobSubAll: 'الكل',
+        jobSubHiring: '📢 مطلوب موظف',
+        jobSubSeeking: '🙋 باحث عن عمل',
+        resultsCount: (n) => `عدد النتائج: ${n}`,
+        noResults: 'لا توجد نتائج مطابقة لبحثك أو للحي المحدد.',
+        viewProfile: '👁️ عرض البروفيل',
+        callBtn: '📞 اتصال',
+        waBtn: '💬 واتساب',
+        mapBtn: '🗺️ الخريطة',
+        editBtn: '✏️ تعديل',
+        deleteBtn: '🗑️ حذف',
+        featuredBadge: '⭐ مميز',
+        featuredProfileBadge: '⭐ إعلان / مكان مميز',
+        featuredUntilStatus: (d) => d ? `⭐ مميز حتى ${d}` : '⭐ مميز',
+        normalStatus: 'عادي',
+        addressPrefix: 'الحي / العنوان:',
+        hoursPrefix: 'المواعيد:',
+        phonePrefix: 'رقم التواصل:',
+        notSpecified: 'غير محدد',
+        menuHeader: '📋 المنيو والأسعار',
+        noMenuText: 'لم يتم إضافة المنيو بعد.',
+        companyHeader: '🏢 معلومات الشركة وفروعها',
+        companySectorPrefix: 'مجال الشركة:',
+        companyBranchesPrefix: 'الفروع / العيون والمواقع:',
+        jobHeader: '💼 تفاصيل الإعلان الوظيفي',
+        jobTypePrefix: 'نوع الإعلان:',
+        servicesHeader: '📌 تفاصيل الخدمات والأقسام والفروع',
+        locationBoxTitle: '📍 اللوكيشن والعنوان',
+        openLocationBtn: 'فتح اللوكيشن ↗',
+        directCallBtn: '📞 اتصال مباشر',
+        directWaBtn: '💬 مراسلة واتساب',
+        passPrompt: 'أدخل الرقم السري للإدارة:',
+        wrongPass: 'الرقم السري غير صحيح!',
+        passModalTitle: '🔑 تغيير كلمة مرور الإدارة',
+        oldPassLabel: 'كلمة المرور الحالية *',
+        newPassLabel: 'كلمة المرور الجديدة *',
+        confirmPassLabel: 'تأكيد كلمة المرور الجديدة *',
+        savePassBtn: 'حفظ كلمة المرور الجديدة',
+        passMismatch: 'كلمة المرور الجديدة وتأكيدها غير متطابقتين!',
+        passUpdated: 'تم تغيير كلمة مرور الإدارة بنجاح!',
+        addModalTitle: 'إضافة إعلان / مكان جديد',
+        editModalTitle: 'تعديل البيانات',
+        savePublishBtn: 'حفظ ونشر',
+        saveEditBtn: 'حفظ التعديلات',
+        featuredCheckLabel: '⭐ تمييز هذا الإعلان / المكان في أعلى القائمة',
+        featuredUntilLabel: 'تاريخ انتهاء التمييز:',
+        nameLabel: 'الاسم / عنوان الإعلان *',
+        categoryLabel: 'القسم *',
+        specialtyLabel: 'التخصص الدقيق *',
+        specialtyCompanyLabel: 'التخصص / النشاط الرئيسي *',
+        specialtyJobLabel: 'المسمى الوظيفي / التخصص *',
+        jobTypeLabel: 'نوع الإعلان الوظيفي *',
+        optHiring: '📢 مطلوب موظف (إعلان وظيفة)',
+        optSeeking: '🙋 باحث عن عمل (طلب وظيفة)',
+        jobDetailsLabel: 'تفاصيل الوظيفة / المؤهلات والخبرات / الراتب',
+        companySectorLabel: 'مجال الشركة',
+        companyBranchesLabel: 'عيون الشركة / فروعها ومراكزها الرئيسية',
+        menuInputLabel: '📋 قائمة المنيو والأسعار (خاصة بالمطاعم والكافيهات)',
+        detailsInputLabel: 'تفاصيل الخدمات أو المراحل الدراسية أو الأقسام أو الفروع',
+        ratingInputLabel: '⭐ تقييم خرائط جوجل (اختياري)',
+        imageInputLabel: '📷 صورة المكان أو الشعار (من الجهاز أو عبر رابط)',
+        imageCompressNote: 'يتم تصغير الصورة تلقائياً لتكون خفيفة وسريعة الحفظ.',
+        clearImgBtn: 'حذف الصورة',
+        addressLabel: 'العنوان التفصيلي / الشارع *',
+        locationInputLabel: '📍 رابط اللوكيشن (Google Maps Link داخل البروفيل)',
+        phoneLabel: 'رقم الهاتف / الواتساب *',
+        hoursLabel: 'مواعيد العمل / وقت التواصل',
+        descLabel: 'نبذة مختصرة',
+        confirmDelete: (name) => `هل أنت متأكد من حذف "${name}" نهائياً؟`,
+        confirmReset: 'هل تريد تحميل القائمة الأساسية الكاملة؟',
+        jobTypeLabels: {
+          'مطلوب موظف': '📢 مطلوب موظف',
+          'باحث عن عمل': '🙋 باحث عن عمل'
+        },
+        categories: {
+          'الكل': 'الكل',
+          'مطاعم وكافيهات': '🍽️ مطاعم وكافيهات',
+          'تموينات ومتاجر': '🛒 تموينات ومتاجر',
+          'مدارس': '🏫 مدارس',
+          'وظائف': '💼 وظائف',
+          'شركات ومؤسسات': '🏢 شركات ومؤسسات',
+          'مستشفيات وعيادات وصيدليات': '🏥 مستشفيات وعيادات وصيدليات',
+          'خدمات وصيانة': '🛠️ خدمات وصيانة',
+          'طوارئ': '🚨 أرقام الطوارئ'
+        },
+        catOptions: {
+          'مطاعم وكافيهات': 'مطاعم وكافيهات',
+          'تموينات ومتاجر': 'تموينات ومتاجر',
+          'مدارس': 'مدارس',
+          'وظائف': 'وظائف',
+          'شركات ومؤسسات': 'شركات ومؤسسات',
+          'مستشفيات وعيادات وصيدليات': 'مستشفيات وعيادات وصيدليات',
+          'خدمات وصيانة': 'خدمات وصيانة',
+          'طوارئ': 'طوارئ'
+        }
+      },
+      en: {
+        dir: 'ltr',
+        langBtn: 'عربي',
+        logo: '📍 Jeddah Directory',
+        heroTitle: 'Jeddah Complete Guide: Restaurants, Cafes, Groceries, Schools, Companies, Hospitals & Jobs',
+        heroSub: 'Filter by Jeddah district & category with Google Maps details for cafes, hospitals, schools & stores',
+        searchPlaceholder: 'Search by name, specialty, Jeddah district, grocery, store, school, cafe, hospital or job...',
+        districtFilterLabel: '🏘️ Jeddah District Filter:',
+        allDistrictsOption: 'All Jeddah Districts',
+        districtFormLabel: 'Jeddah District *',
+        adminLogin: '🔒 Admin Login',
+        adminLogout: '🚪 Exit Admin',
+        addPlaceBtn: '+ Add Listing',
+        exportJsonBtn: '📤 Export JSON',
+        importJsonBtn: '📥 Import JSON',
+        importSuccess: (n) => `Imported ${n} items successfully.`,
+        importInvalid: 'Invalid JSON file or missing items array.',
+        changePassBtn: '🔑 Change Password',
+        adminBadge: '● Admin Mode Active',
+        resetBtn: 'Reset Full Default List',
+        jobSubAll: 'All',
+        jobSubHiring: '📢 Hiring',
+        jobSubSeeking: '🙋 Job Seeker',
+        resultsCount: (n) => `Results found: ${n}`,
+        noResults: 'No matching results found for your search or selected district.',
+        viewProfile: '👁️ View Profile',
+        callBtn: '📞 Call',
+        waBtn: '💬 WhatsApp',
+        mapBtn: '🗺️ Map',
+        editBtn: '✏️ Edit',
+        deleteBtn: '🗑️ Delete',
+        featuredBadge: '⭐ Featured',
+        featuredProfileBadge: '⭐ Featured Listing',
+        featuredUntilStatus: (d) => d ? `⭐ Featured until ${d}` : '⭐ Featured',
+        normalStatus: 'Standard',
+        addressPrefix: 'District / Address:',
+        hoursPrefix: 'Hours:',
+        phonePrefix: 'Contact:',
+        notSpecified: 'Not specified',
+        menuHeader: '📋 Menu & Prices',
+        noMenuText: 'Menu has not been added yet.',
+        companyHeader: '🏢 Company Sector & Branches',
+        companySectorPrefix: 'Sector:',
+        companyBranchesPrefix: 'Branches & Key Locations:',
+        jobHeader: '💼 Job / Candidate Details',
+        jobTypePrefix: 'Listing Type:',
+        servicesHeader: '📌 Services, Departments & Branches',
+        locationBoxTitle: '📍 Location & Address',
+        openLocationBtn: 'Open Location ↗',
+        directCallBtn: '📞 Call Now',
+        directWaBtn: '💬 WhatsApp',
+        passPrompt: 'Enter Admin Password:',
+        wrongPass: 'Incorrect password!',
+        passModalTitle: '🔑 Change Admin Password',
+        oldPassLabel: 'Current Password *',
+        newPassLabel: 'New Password *',
+        confirmPassLabel: 'Confirm New Password *',
+        savePassBtn: 'Save New Password',
+        passMismatch: 'New password and confirmation do not match!',
+        passUpdated: 'Admin password updated successfully!',
+        addModalTitle: 'Add New Listing',
+        editModalTitle: 'Edit Listing',
+        savePublishBtn: 'Save & Publish',
+        saveEditBtn: 'Save Changes',
+        featuredCheckLabel: '⭐ Feature this listing at the top',
+        featuredUntilLabel: 'Featured Expiry Date:',
+        nameLabel: 'Name / Listing Title *',
+        categoryLabel: 'Category *',
+        specialtyLabel: 'Specialty *',
+        specialtyCompanyLabel: 'Main Business Activity *',
+        specialtyJobLabel: 'Job Title / Specialty *',
+        jobTypeLabel: 'Job Listing Type *',
+        optHiring: '📢 Hiring (Job Opening)',
+        optSeeking: '🙋 Job Seeker (Looking for Work)',
+        jobDetailsLabel: 'Job Details, Qualifications, Experience or Salary',
+        companySectorLabel: 'Company Sector',
+        companyBranchesLabel: 'Company Branches & Key Hubs',
+        menuInputLabel: '📋 Menu & Prices (Restaurants & Cafes only)',
+        detailsInputLabel: 'Services, Grade Levels, Departments or Branches',
+        ratingInputLabel: '⭐ Google Maps Rating (optional)',
+        imageInputLabel: '📷 Photo or Logo (Upload from device or paste URL)',
+        imageCompressNote: 'Uploaded images are automatically resized for fast loading.',
+        clearImgBtn: 'Remove Image',
+        addressLabel: 'Street / Detailed Address *',
+        locationInputLabel: '📍 Google Maps Location Link (inside profile)',
+        phoneLabel: 'Phone / WhatsApp *',
+        hoursLabel: 'Working Hours / Contact Window',
+        descLabel: 'Short Description',
+        confirmDelete: (name) => `Are you sure you want to delete "${name}"?`,
+        confirmReset: 'Load the full default directory list?',
+        jobTypeLabels: {
+          'مطلوب موظف': '📢 Hiring',
+          'باحث عن عمل': '🙋 Job Seeker'
+        },
+        categories: {
+          'الكل': 'All',
+          'مطاعم وكافيهات': '🍽️ Restaurants & Cafes',
+          'تموينات ومتاجر': '🛒 Groceries & Stores',
+          'مدارس': '🏫 Schools',
+          'وظائف': '💼 Jobs',
+          'شركات ومؤسسات': '🏢 Companies',
+          'مستشفيات وعيادات وصيدليات': '🏥 Hospitals & Clinics',
+          'خدمات وصيانة': '🛠️ Services & Maintenance',
+          'طوارئ': '🚨 Emergency'
+        },
+        catOptions: {
+          'مطاعم وكافيهات': 'Restaurants & Cafes',
+          'تموينات ومتاجر': 'Groceries & Stores',
+          'مدارس': 'Schools',
+          'وظائف': 'Jobs',
+          'شركات ومؤسسات': 'Companies',
+          'مستشفيات وعيادات وصيدليات': 'Hospitals & Clinics',
+          'خدمات وصيانة': 'Services & Maintenance',
+          'طوارئ': 'Emergency'
+        }
+      }
+    };
+
+    const initialPlaces = [
+      {
+        "id": 1797231165884,
+        "name": "كطعم عماد",
+        "category": "مطاعم وكافيهات",
+        "district": "الشرفية",
+        "specialty": "بروست",
+        "rating": "",
+        "jobType": "",
+        "jobDetails": "",
+        "companySector": "",
+        "companyBranches": "",
+        "image": "",
+        "address": "الشرفيه",
+        "locationUrl": "",
+        "phone": "0572400831",
+        "hours": "",
+        "desc": "",
+        "menu": "",
+        "details": "",
+        "isFeatured": false,
+        "featuredUntil": ""
+      },
+      {
+        "id": 1001,
+        "name": "مقهى ومحمصة كوب وكنبة",
+        "category": "مطاعم وكافيهات",
+        "district": "السلامة",
+        "specialty": "مقهى ومحمصة قهوة مختصة",
+        "rating": "4.7/5 (12.4K تقييم)",
+        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+        "address": "شارع اليمامة، السلامة، جدة 23524",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJaTJCH3vawxURN9mjoTUmRF4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0551199205",
+        "hours": "السبت - الأربعاء: 6:30 ص - 12:30 ص | الخميس - الجمعة: 6:30 ص - 2:00 ص",
+        "desc": "مقهى ومحمصة قهوة مختصة في حي السلامة بجدة.",
+        "menu": "• قهوة مختصة ساخنة ومثلجة\n• محاصيل قهوة محمصة وحلويات",
+        "isFeatured": true,
+        "featuredUntil": "2027-12-31"
+      },
+      {
+        "id": 1002,
+        "name": "ReFrame Cafe Lounge",
+        "category": "مطاعم وكافيهات",
+        "district": "الحمراء",
+        "specialty": "كافيه ولاونج ومشروبات",
+        "rating": "4.9/5 (224 تقييم)",
+        "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+        "address": "الفضل، الحمراء، جدة 23324",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-7YBqabPwxURDV9muTU8YL4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0504240968",
+        "hours": "يومياً: 8:00 ص - 2:00 ص",
+        "desc": "كافيه ولاونج في حي الحمراء بجدة.",
+        "menu": "• مشروبات قهوة ومشروبات باردة\n• تشكيلة حلى ومقبلات خفيفة",
+        "isFeatured": false,
+        "featuredUntil": ""
+      },
+      {
+        "id": 1003,
+        "name": "Alert Speciality Coffee",
+        "category": "مطاعم وكافيهات",
+        "district": "الحمراء",
+        "specialty": "قهوة مختصة",
+        "rating": "4.3/5 (1.9K تقييم)",
+        "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+        "address": "شارع فلسطين، الحمراء، جدة 23321",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4y0XV4zPwxURw2o4i34u2Uk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0561201325",
+        "hours": "الأحد - الخميس: 7:00 ص - 11:30 م | الجمعة: 1:00 م - 11:30 م | السبت: 9:00 ص - 11:30 م",
+        "desc": "مقهى قهوة مختصة في شارع فلسطين بحي الحمراء.",
+        "menu": "• مشروبات الإسبريسو والقهوة المقطرة\n• مشروبات باردة وحلى",
+        "isFeatured": false,
+        "featuredUntil": ""
+      },
+      {
+        "id": 1004,
+        "name": "كافيسيتو",
+        "category": "مطاعم وكافيهات",
+        "district": "الحمراء",
+        "specialty": "كافيه وقهوة ومشروبات",
+        "rating": "4.9/5 (1.2K تقييم)",
+        "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80",
+        "address": "طريق الكورنيش الفرعي، الحمراء، جدة 23321",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJz27r_6HPwxUR6bHvZxEuNsk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0558899379",
+        "hours": "الأحد - الخميس: 8:00 ص - 3:00 ص | الجمعة: 3:00 م - 2:00 ص | السبت: 9:00 ص - 3:00 ص",
+        "desc": "كافيه على طريق الكورنيش الفرعي بحي الحمراء.",
+        "menu": "• مشروبات ساخنة وباردة\n• حلى ومخبوزات",
+        "isFeatured": false,
+        "featuredUntil": ""
+      },
+      {
+        "id": 1005,
+        "name": "رَوْنَه محمصة وقهوة مختصة",
+        "category": "مطاعم وكافيهات",
+        "district": "الشرفية",
+        "specialty": "محمصة وقهوة مختصة",
+        "rating": "4.5/5 (1.4K تقييم)",
+        "image": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80",
+        "address": "8079 طريق المدينة المنورة، الشرفية، جدة 22234",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJPWifpgLPwxURS2Wg2UQXI1g?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0532822655",
+        "hours": "السبت - الأربعاء: 6:00 ص - 12:00 ص | الخميس - الجمعة: 6:00 ص - 1:00 ص",
+        "desc": "محمصة ومقهى قهوة مختصة في حي الشرفية.",
+        "menu": "• قهوة مختصة ومحاصيل متنوعة\n• مشروبات وحلى",
+        "isFeatured": false,
+        "featuredUntil": ""
+      },
+      {
+        "id": 2001,
+        "name": "المركز الطبي الدولي",
+        "category": "مستشفيات وعيادات وصيدليات",
+        "district": "الرويس",
+        "specialty": "مستشفى ومركز طبي متكامل",
+        "rating": "4.4/5 (7.8K تقييم)",
+        "image": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80",
+        "address": "6803 نور الهدى، الرويس، جدة 23214",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5zibzpfPwxURIwXy4ySN-TM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "920027778",
+        "hours": "24 ساعة",
+        "desc": "مستشفى وعيادات تخصصية وطوارئ في حي الرويس بجدة.",
+        "details": "• خدمات الطوارئ والعيادات التخصصية على مدار الساعة\n• تحاليل وأشعة ورعاية طبية متكاملة"
+      },
+      {
+        "id": 2002,
+        "name": "مستشفى الدكتور سليمان فقيه",
+        "category": "مستشفيات وعيادات وصيدليات",
+        "district": "الحمراء",
+        "specialty": "مستشفى وعيادات تخصصية وطوارئ",
+        "rating": "4.1/5 (12.1K تقييم)",
+        "image": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
+        "address": "شارع فلسطين، الحمراء، جدة 23323",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrTyA_OzPwxURne_-VAXFiro?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "920012777",
+        "hours": "24 ساعة",
+        "desc": "مستشفى متكامل في شارع فلسطين بحي الحمراء.",
+        "details": "• طوارئ 24 ساعة وعيادات استشارية متعددة التخصصات\n• مختبرات وأشعة وصيدلية"
+      },
+      {
+        "id": 2003,
+        "name": "مستشفى جدة الوطني الجديد",
+        "category": "مستشفيات وعيادات وصيدليات",
+        "district": "الحمراء",
+        "specialty": "مستشفى وخدمات طبية وعيادات",
+        "rating": "3.9/5 (1.2K تقييم)",
+        "image": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+        "address": "4554 وزارة الداخلية، جدة 23324",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNVp9Qe_PwxURZcRx4B6hqcE?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0126675000",
+        "hours": "24 ساعة",
+        "desc": "مستشفى يقدم خدمات الطوارئ والعيادات والرعاية الطبية.",
+        "details": "• أقسام الطوارئ والعيادات\n• خدمات تشخيصية وعلاجية"
+      },
+      {
+        "id": 2004,
+        "name": "مستشفى الملك فهد العام",
+        "category": "مستشفيات وعيادات وصيدليات",
+        "district": "الأندلس",
+        "specialty": "مستشفى عام وخدمات صحية وطوارئ",
+        "rating": "3.0/5 (2.6K تقييم)",
+        "image": "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=80",
+        "address": "3447 المستشفى العام، الأندلس، جدة 23325",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrb5kguLPwxURkc-0W_t9-Rs?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0126606111",
+        "hours": "24 ساعة",
+        "desc": "مستشفى عام في حي الأندلس بجدة.",
+        "details": "• أقسام الطوارئ والعيادات والرعاية العامة"
+      },
+      {
+        "id": 2005,
+        "name": "مستشفى الدكتور بخش",
+        "category": "مستشفيات وعيادات وصيدليات",
+        "district": "الشرفية",
+        "specialty": "مستشفى وعيادات طبية وطوارئ",
+        "rating": "3.1/5 (2.0K تقييم)",
+        "image": "https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=800&q=80",
+        "address": "أنس بن مالك، الشرفية، جدة 23216",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNx694MvPwxURt9EIQvLhc9w?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "920009596",
+        "hours": "24 ساعة",
+        "desc": "مستشفى في حي الشرفية بجدة.",
+        "details": "• طوارئ 24 ساعة وعيادات متعددة التخصصات"
+      },
+      {
+        "id": 3001,
+        "name": "مدارس إشبيليا العالمية",
+        "category": "مدارس",
+        "district": "الشرفية",
+        "specialty": "مدرسة عالمية",
+        "rating": "",
+        "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+        "address": "خالد بن الوليد، الشرفية، جدة 22234",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiRoDva_PwxURzteG237Dh4g?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0126577865",
+        "hours": "أيام الدوام المدرسي",
+        "desc": "مدرسة عالمية في حي الشرفية بجدة.",
+        "details": "• مسار تعليمي عالمي في حي الشرفية"
+      },
+      {
+        "id": 3002,
+        "name": "مدارس البراعم الخاصة",
+        "category": "مدارس",
+        "district": "الشرفية",
+        "specialty": "مدرسة خاصة",
+        "rating": "",
+        "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+        "address": "8151 عمر بن الخطاب، الشرفية، جدة 22234",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJg6QUoKXPwxURTC9ZGZzmGzs?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0547742009",
+        "hours": "الأحد - الخميس: 7:00 ص - 2:00 م",
+        "desc": "مدرسة خاصة في حي الشرفية بجدة.",
+        "details": "• دوام مدرسي من الأحد إلى الخميس (7:00 ص - 2:00 م)"
+      },
+      {
+        "id": 3003,
+        "name": "مدارس الحمراء المميزة العالمية",
+        "category": "مدارس",
+        "district": "الرويس",
+        "specialty": "مدرسة عالمية",
+        "rating": "4.5/5 (46 تقييم)",
+        "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+        "address": "أبو المحاسن يوسف، الرويس، جدة 23211",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJB-1HU5vPwxUR8yOQwQQExWM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0126570324",
+        "hours": "الأحد - الخميس: 7:15 ص - 2:15 م",
+        "desc": "مدرسة عالمية في حي الرويس بجدة.",
+        "details": "• الدوام: الأحد - الخميس (7:15 ص - 2:15 م)"
+      },
+      {
+        "id": 3004,
+        "name": "مدرسة الكون العالمية",
+        "category": "مدارس",
+        "district": "الرويس",
+        "specialty": "مدرسة عالمية",
+        "rating": "",
+        "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+        "address": "فيض الرضا، الرويس، جدة 23213",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJOZAsfJfPwxURe9f3g2Qx2JI?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0555848722",
+        "hours": "الأحد - الخميس: 9:00 ص - 2:00 م | السبت: 9:00 ص - 4:00 م",
+        "desc": "مدرسة عالمية في حي الرويس بجدة.",
+        "details": "• موقع إلكتروني: gis.sch.sa"
+      },
+      {
+        "id": 3005,
+        "name": "مدارس لغات جدة العالمية (Jeddah Grammar International School)",
+        "category": "مدارس",
+        "district": "بني مالك",
+        "specialty": "مدرسة لغات وعالمية",
+        "rating": "",
+        "image": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80",
+        "address": "طريق الأمير متعب بن عبدالعزيز، بني مالك، جدة 23232",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsQxK6uDRwxURUpKS28Kez_0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0543621700",
+        "hours": "الأحد - الخميس: 8:00 ص - 3:00 م | السبت: 12:30 م - 3:00 م",
+        "desc": "مدرسة لغات وعالمية في حي بني مالك بجدة.",
+        "details": "• موقع إلكتروني: jgis-sa.com"
+      },
+      {
+        "id": 4001,
+        "name": "الوفاء هايبر ماركت البغدادية",
+        "category": "تموينات ومتاجر",
+        "district": "البغدادية الغربية",
+        "specialty": "هايبر ماركت ومواد غذائية وتموينات",
+        "rating": "4.5/5 (918 تقييم)",
+        "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+        "address": "طريق الملك عبدالله، البغدادية الغربية، جدة 22234",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ88_io6vPwxURBbhNLNvDgMM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0538660509",
+        "hours": "السبت - الأربعاء: 8:00 ص - 2:00 ص | الخميس - الجمعة: 8:00 ص - 2:30 ص",
+        "desc": "هايبر ماركت ومواد غذائية في حي البغدادية الغربية بجدة.",
+        "details": "• مواد غذائية وتموينية ومنتجات منزلية"
+      },
+      {
+        "id": 4002,
+        "name": "لولو هايبر ماركت الشرفية",
+        "category": "تموينات ومتاجر",
+        "district": "الشرفية",
+        "specialty": "هايبر ماركت ومتجر شامل ومواد غذائية",
+        "rating": "4.2/5 (6.3K تقييم)",
+        "image": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=800&q=80",
+        "address": "الشرفية، جدة 23214",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJl43pbuLPwxURkgoBzI5IeQY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "8001000330",
+        "hours": "السبت - الأربعاء: 8:00 ص - 1:00 ص | الخميس - الجمعة: 8:00 ص - 2:00 ص",
+        "desc": "هايبر ماركت ومتجر شامل في حي الشرفية بجدة.",
+        "details": "• مواد غذائية، مستلزمات منزلية، إلكترونيات، ومنتجات استهلاكية"
+      },
+      {
+        "id": 4003,
+        "name": "سوبرماركت فرش مارت (FRESH MART)",
+        "category": "تموينات ومتاجر",
+        "district": "الشرفية",
+        "specialty": "سوبرماركت وتموينات ومواد غذائية",
+        "rating": "4.9/5 (8 تقييمات)",
+        "image": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80",
+        "address": "خالد بن الوليد، طريق الملك عبدالله، جدة 23216",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2dAJt_7PwxUR3O6tKzThZP0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "0545906859",
+        "hours": "24 ساعة",
+        "desc": "سوبرماركت وتموينات مفتوح 24 ساعة في جدة.",
+        "details": "• مواد غذائية وتموينات على مدار الساعة"
+      },
+      {
+        "id": 4004,
+        "name": "سوبرماركت بيك اند غو (Pick and Go)",
+        "category": "تموينات ومتاجر",
+        "district": "الشرفية",
+        "specialty": "سوبرماركت وتموينات سريعة",
+        "rating": "5.0/5 (5 تقييمات)",
+        "image": "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=800&q=80",
+        "address": "طريق الملك عبدالله، الشرفية، جدة 23216",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJs2peCQDPwxURVBk3wuC2rGo?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "8002440000",
+        "hours": "24 ساعة",
+        "desc": "سوبرماركت وتموينات في حي الشرفية مفتوح 24 ساعة.",
+        "details": "• مواد غذائية ومشروبات واحتياجات يومية"
+      },
+      {
+        "id": 4005,
+        "name": "الراية مواد غذائية",
+        "category": "تموينات ومتاجر",
+        "district": "الشرفية",
+        "specialty": "أسواق مواد غذائية وتموينات",
+        "rating": "3.8/5 (2.0K تقييم)",
+        "image": "https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=800&q=80",
+        "address": "عثمان بن عفان، الشرفية، جدة 23218",
+        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8YIcq8XPwxUROhVeN7oXstc?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+        "phone": "8002440422",
+        "hours": "يومياً: 6:00 ص - 3:00 ص",
+        "desc": "مواد غذائية وتموينات في حي الشرفية بجدة.",
+        "details": "• مواد غذائية ومنتجات تموينية واستهلاكية"
+      },
+      {
+        "id": 101,
+        "name": "مطعم البيك (ALBAIK)",
+        "category": "مطاعم وكافيهات",
+        "district": "الشرفية",
+        "specialty": "دجاج بروست ومأكولات بحرية",
+        "image": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80",
+        "address": "حي الشرفية - طريق الملك فهد",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=ALBAIK+Al+Sharafeyah+Jeddah",
+        "phone": "8002442245",
+        "hours": "11:00 صباحاً - 2:00 ليلاً",
+        "desc": "وجبات سريعة وبروست ومأكولات بحرية، يتوفر طلبات محلي وسفري وتوصيل.",
+        "menu": "• وجبة دجاج البيك (4 قطع): 20 ريال\n• وجبة فيليه دجاج مسحب (10 قطع): 19 ريال\n• وجبة جمبري جامبو (10 قطع): 29 ريال\n• ساندوتش بيج بيك: 14 ريال\n• بطاطس مقلية / حمص / ثوم: 5 ريال",
+        "isFeatured": true,
+        "featuredUntil": "2027-12-31"
+      },
+      {
+        "id": 102,
+        "name": "مطعم الرومانسية",
+        "category": "مطاعم وكافيهات",
+        "district": "الروضة",
+        "specialty": "مأكولات سعودية ومندي ومظبي",
+        "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
+        "address": "حي الروضة - شارع الأمير سلطان",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Al+Romansiah+Al+Rawdah+Jeddah",
+        "phone": "920000144",
+        "hours": "11:30 صباحاً - 1:00 ليلاً",
+        "desc": "جلسات للعائلات والأفراد، مندي ومظبي ومضغوط وولائم.",
+        "menu": "• نصف حبة دجاج مظبي مع أرز: 26 ريال\n• نفر لحم مندي بلدي: 68 ريال\n• حاشي مضغوط (نفر): 58 ريال\n• كنافة بالقشطة: 12 ريال",
+        "isFeatured": false,
+        "featuredUntil": ""
+      },
+      {
+        "id": 103,
+        "name": "عنوان القهوة (Coffee Address)",
+        "category": "مطاعم وكافيهات",
+        "district": "الزهراء",
+        "specialty": "قهوة مختصة ومشروبات باردة وحلى",
+        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+        "address": "حي الزهراء - شارع حراء",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Coffee+Address+Jeddah",
+        "phone": "920012345",
+        "hours": "6:00 صباحاً - 2:00 ليلاً",
+        "desc": "قهوة اليوم، سبانش لاتيه، ومخبوزات طازجة مع خدمة طلبات السيارة.",
+        "menu": "• قهوة اليوم (V60 / مقطرة): 12 ريال\n• آيس سبانش لاتيه: 18 ريال\n• فلات وايت / كورتادو: 15 ريال\n• كوكيز بلجيكي / كيكة العسل: 16 ريال",
+        "isFeatured": false,
+        "featuredUntil": ""
+      },
+      {
+        "id": 501,
+        "name": "مطلوب محاسب / مدقق حسابات - دوام كامل",
+        "category": "وظائف",
+        "district": "الشرفية",
+        "specialty": "محاسبة ومالية وإدارة قيود",
+        "jobType": "مطلوب موظف",
+        "jobDetails": "• خبرة عملية في المحاسبة وإعداد التقارير\n• إجادة العمل على Excel والقوائم المالية\n• الدوام: فترة صباحية (الأحد - الخميس)",
+        "image": "",
+        "address": "حي الشرفية - جدة",
+        "locationUrl": "",
+        "phone": "0500000101",
+        "hours": "9:00 صباحاً - 5:00 مساءً",
+        "desc": "فرصة وظيفية بدوام كامل في جدة للعمل في قسم الحسابات."
+      },
+      {
+        "id": 502,
+        "name": "باحث عن عمل - محاسب رواتب وإداري",
+        "category": "وظائف",
+        "district": "عام / جميع الأحياء",
+        "specialty": "محاسبة الرواتب، الشؤون الإدارية، وإكسل",
+        "jobType": "باحث عن عمل",
+        "jobDetails": "• خبرة في متابعة الرواتب، الفواتير الشهرية، والتقارير\n• متمكن من جداول البيانات والتنظيم الإداري\n• جاهز للعمل الفوري في جدة",
+        "image": "",
+        "address": "جدة - متاح لجميع الأحياء",
+        "locationUrl": "",
+        "phone": "0500000102",
+        "hours": "متاح يومياً للتواصل",
+        "desc": "متفرغ وجاهز للمقابلات الشخصية أو العمل عن بُعد."
+      },
+      {
+        "id": 201,
+        "name": "أرامكو السعودية (Saudi Aramco)",
+        "category": "شركات ومؤسسات",
+        "district": "عام / جميع الأحياء",
+        "specialty": "الطاقة والبتروكيماويات",
+        "companySector": "الطاقة المتكاملة والنفط والغاز والبتروكيماويات",
+        "companyBranches": "• المكاتب والمنشآت بالمنطقة الغربية / جدة\n• مصفاة جدة ومرافق التوزيع والخدمات اللوجستية",
+        "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+        "address": "جدة - المنطقة الغربية",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Saudi+Aramco+Jeddah",
+        "phone": "8001282000",
+        "hours": "الأحد - الخميس: 7:30 صباحاً - 3:30 مساءً",
+        "desc": "من كبرى شركات الطاقة والكيماويات المتكاملة عالمياً.",
+        "isFeatured": true,
+        "featuredUntil": "2027-12-31"
+      },
+      {
+        "id": 202,
+        "name": "مجموعة صافولا (Savola Group)",
+        "category": "شركات ومؤسسات",
+        "district": "الشاطئ",
+        "specialty": "الأغذية والتجزئة",
+        "companySector": "الصناعات الغذائية والزيوت والسكر وتجارة التجزئة",
+        "companyBranches": "• المقر الرئيسي - حي الشاطئ، جدة\n• المصانع والمنشآت الغذائية بالمنطقة الغربية",
+        "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+        "address": "حي الشاطئ - طريق الكورنيش، جدة",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Savola+Group+Headquarters+Jeddah",
+        "phone": "0126570000",
+        "hours": "الأحد - الخميس: 8:00 صباحاً - 5:00 مساءً",
+        "desc": "إحدى أبرز مجموعات الاستثمار في قطاع الأغذية والتجزئة في المنطقة."
+      },
+      {
+        "id": 204,
+        "name": "البنك الأهلي السعودي (SNB)",
+        "category": "شركات ومؤسسات",
+        "district": "الفيصلية",
+        "specialty": "الخدمات المصرفية والمالية",
+        "companySector": "الصيرفة التجارية، الخدمات المصرفية للأفراد والشركات، وإدارة الثروات",
+        "companyBranches": "• المقر الرئيسي - برج الأهلي، طريق الملك عبدالله، جدة\n• فروع ومراكز خدمة العملاء في أحياء جدة",
+        "image": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=800&q=80",
+        "address": "طريق الملك عبدالله - حي الفيصلية، جدة",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Saudi+National+Bank+Head+Office+Jeddah",
+        "phone": "920001000",
+        "hours": "الأحد - الخميس: 9:30 صباحاً - 4:30 مساءً",
+        "desc": "مؤسسة مالية تقدم حلولاً مصرفية وتمويلية متكاملة."
+      },
+      {
+        "id": 401,
+        "name": "مركز العمليات الأمنية الموحدة (911)",
+        "category": "طوارئ",
+        "district": "عام / جميع الأحياء",
+        "specialty": "الشرطة - المرور - الدفاع المدني - الإسعاف",
+        "address": "جدة ومناطق المملكة",
+        "phone": "911",
+        "hours": "24 ساعة",
+        "desc": "الرقم الموحد للطوارئ الأمنية والطبية والإنقاذ."
+      },
+      {
+        "id": 404,
+        "name": "الإسعاف - الهلال الأحمر (997)",
+        "category": "طوارئ",
+        "district": "عام / جميع الأحياء",
+        "specialty": "الحالات الطبية والإسعافية الطارئة",
+        "address": "جدة وجميع مدن المملكة",
+        "phone": "997",
+        "hours": "24 ساعة",
+        "desc": "لطلب الإسعاف الطبي الفوري في الحالات الطارئة."
+      }
+    ];
+
+    let places = JSON.parse(localStorage.getItem('dalili_jeddah_v8')) || initialPlaces;
+    let currentCategory = 'الكل';
+
+    function t() {
+      return i18n[currentLang];
+    }
+
+    function populateDistrictSelects() {
+      const tr = t();
+      const filterSel = document.getElementById('districtFilter');
+      const prevFilter = filterSel.value || 'الكل';
+
+      filterSel.innerHTML = `<option value="الكل">${tr.allDistrictsOption}</option>` +
+        jeddahDistricts.map(d => `<option value="${d}">${d}</option>`).join('');
+      filterSel.value = [...filterSel.options].some(o => o.value === prevFilter) ? prevFilter : 'الكل';
+
+      const formSel = document.getElementById('placeDistrict');
+      const prevForm = formSel.value || jeddahDistricts[0];
+      formSel.innerHTML = jeddahDistricts.map(d => `<option value="${d}">${d}</option>`).join('');
+      formSel.value = jeddahDistricts.includes(prevForm) ? prevForm : jeddahDistricts[0];
+    }
+
+    function applyLanguage() {
+      const tr = t();
+      const root = document.getElementById('htmlRoot');
+      root.lang = currentLang;
+      root.dir = tr.dir;
+
+      document.getElementById('langToggleBtn').textContent = tr.langBtn;
+      document.getElementById('logoText').textContent = tr.logo;
+      document.getElementById('heroTitle').textContent = tr.heroTitle;
+      document.getElementById('heroSub').textContent = tr.heroSub;
+      document.getElementById('searchInput').placeholder = tr.searchPlaceholder;
+      document.getElementById('districtFilterLabel').textContent = tr.districtFilterLabel;
+      document.getElementById('districtFormLabel').textContent = tr.districtFormLabel;
+      document.getElementById('adminAddBtn').textContent = tr.addPlaceBtn;
+      document.getElementById('adminExportBtn').textContent = tr.exportJsonBtn;
+      document.getElementById('adminImportBtn').textContent = tr.importJsonBtn;
+      document.getElementById('adminPassBtn').textContent = tr.changePassBtn;
+      document.getElementById('adminBadgeText').textContent = tr.adminBadge;
+      document.getElementById('resetBtn').textContent = tr.resetBtn;
+
+      document.getElementById('jobSubAll').textContent = tr.jobSubAll;
+      document.getElementById('jobSubHiring').textContent = tr.jobSubHiring;
+      document.getElementById('jobSubSeeking').textContent = tr.jobSubSeeking;
+
+      document.getElementById('passModalTitle').textContent = tr.passModalTitle;
+      document.getElementById('oldPassLabel').textContent = tr.oldPassLabel;
+      document.getElementById('newPassLabel').textContent = tr.newPassLabel;
+      document.getElementById('confirmPassLabel').textContent = tr.confirmPassLabel;
+      document.getElementById('savePassBtn').textContent = tr.savePassBtn;
+
+      document.getElementById('featuredCheckLabel').textContent = tr.featuredCheckLabel;
+      document.getElementById('featuredUntilLabel').textContent = tr.featuredUntilLabel;
+      document.getElementById('nameLabel').textContent = tr.nameLabel;
+      document.getElementById('categoryLabel').textContent = tr.categoryLabel;
+      document.getElementById('optFood').textContent = tr.catOptions['مطاعم وكافيهات'];
+      document.getElementById('optGrocery').textContent = tr.catOptions['تموينات ومتاجر'];
+      document.getElementById('optSchools').textContent = tr.catOptions['مدارس'];
+      document.getElementById('optJobs').textContent = tr.catOptions['وظائف'];
+      document.getElementById('optCompanies').textContent = tr.catOptions['شركات ومؤسسات'];
+      document.getElementById('optMedical').textContent = tr.catOptions['مستشفيات وعيادات وصيدليات'];
+      document.getElementById('optServices').textContent = tr.catOptions['خدمات وصيانة'];
+      document.getElementById('optEmergency').textContent = tr.catOptions['طوارئ'];
+
+      document.getElementById('jobTypeLabel').textContent = tr.jobTypeLabel;
+      document.getElementById('optHiring').textContent = tr.optHiring;
+      document.getElementById('optSeeking').textContent = tr.optSeeking;
+      document.getElementById('jobDetailsLabel').textContent = tr.jobDetailsLabel;
+
+      document.getElementById('companySectorLabel').textContent = tr.companySectorLabel;
+      document.getElementById('companyBranchesLabel').textContent = tr.companyBranchesLabel;
+      document.getElementById('menuInputLabel').textContent = tr.menuInputLabel;
+      document.getElementById('detailsInputLabel').textContent = tr.detailsInputLabel;
+      document.getElementById('ratingInputLabel').textContent = tr.ratingInputLabel;
+      document.getElementById('imageInputLabel').textContent = tr.imageInputLabel;
+      document.getElementById('imageCompressNote').textContent = tr.imageCompressNote;
+      document.getElementById('clearImgBtn').textContent = tr.clearImgBtn;
+      document.getElementById('addressLabel').textContent = tr.addressLabel;
+      document.getElementById('locationInputLabel').textContent = tr.locationInputLabel;
+      document.getElementById('phoneLabel').textContent = tr.phoneLabel;
+      document.getElementById('hoursLabel').textContent = tr.hoursLabel;
+      document.getElementById('descLabel').textContent = tr.descLabel;
+
+      populateDistrictSelects();
+      updateAdminUI();
+      renderCategories();
+      updateJobSubfilterVisibility();
+      renderDirectory();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('dalili_lang', currentLang);
+      applyLanguage();
+    }
+
+    function renderCategories() {
+      const tr = t();
+      const container = document.getElementById('categoriesContainer');
+      const keys = ['الكل', 'مطاعم وكافيهات', 'تموينات ومتاجر', 'مدارس', 'وظائف', 'شركات ومؤسسات', 'مستشفيات وعيادات وصيدليات', 'خدمات وصيانة', 'طوارئ'];
+      container.innerHTML = keys.map(key => {
+        const isActive = currentCategory === key ? 'active' : '';
+        const isEmergency = key === 'طوارئ' ? 'emergency-tab' : '';
+        return `<button class="cat-btn ${isActive} ${isEmergency}" onclick="selectCategory('${key}')">${tr.categories[key]}</button>`;
+      }).join('');
+    }
+
+    function updateJobSubfilterVisibility() {
+      const sub = document.getElementById('jobSubfilter');
+      if (currentCategory === 'وظائف') {
+        sub.classList.add('visible');
+      } else {
+        sub.classList.remove('visible');
+        currentJobType = 'الكل';
+      }
+      document.querySelectorAll('.job-sub-btn').forEach(b => b.classList.remove('active'));
+      if (currentJobType === 'الكل') document.getElementById('jobSubAll').classList.add('active');
+      if (currentJobType === 'مطلوب موظف') document.getElementById('jobSubHiring').classList.add('active');
+      if (currentJobType === 'باحث عن عمل') document.getElementById('jobSubSeeking').classList.add('active');
+    }
+
+    function selectJobType(type) {
+      currentJobType = type;
+      updateJobSubfilterVisibility();
+      renderDirectory();
+    }
+
+    function savePlaces() {
+      try {
+        localStorage.setItem('dalili_jeddah_v8', JSON.stringify(places));
+      } catch (e) {
+        alert("تنبيه: مساحة التخزين في المتصفح ممتلئة بسبب حجم الصور.");
+      }
+    }
+
+    function exportDataJSON() {
+      const payload = JSON.stringify(places, null, 2);
+      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `dalili-jeddah-backup-${dateStr}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImportJSON() {
+      const input = document.getElementById('importJsonInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const tr = t();
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) {
+            alert(tr.importInvalid);
+            return;
+          }
+          places = parsed;
+          savePlaces();
+          renderDirectory();
+          alert(tr.importSuccess(places.length));
+        } catch (err) {
+          alert(tr.importInvalid);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function resetToDefaultList() {
+      if (confirm(t().confirmReset)) {
+        places = [...initialPlaces];
+        savePlaces();
+        renderDirectory();
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const img = new Image();
+          img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        currentImageData = await compressImageFile(file, 800, 0.72);
+        document.getElementById('placeImage').value = "";
+        updateImagePreview(currentImageData);
+      } catch (err) {
+        alert("Error reading image.");
+      }
+    }
+
+    function syncUrlToPreview() {
+      const urlVal = document.getElementById('placeImage').value.trim();
+      if (urlVal) {
+        document.getElementById('placeImageFile').value = "";
+        currentImageData = urlVal;
+        updateImagePreview(currentImageData);
+      } else if (!document.getElementById('placeImageFile').files.length) {
+        currentImageData = "";
+        updateImagePreview("");
+      }
+    }
+
+    function updateImagePreview(src) {
+      const wrap = document.getElementById('imagePreviewWrap');
+      const thumb = document.getElementById('imagePreviewThumb');
+      if (src) {
+        thumb.src = src;
+        wrap.style.display = "flex";
+      } else {
+        thumb.src = "";
+        wrap.style.display = "none";
+      }
+    }
+
+    function clearImageSelection() {
+      currentImageData = "";
+      document.getElementById('placeImage').value = "";
+      document.getElementById('placeImageFile').value = "";
+      updateImagePreview("");
+    }
+
+    function isPlaceCurrentlyFeatured(place) {
+      if (!place.isFeatured) return false;
+      if (!place.featuredUntil) return true;
+      const today = new Date().toISOString().split('T')[0];
+      return place.featuredUntil >= today;
+    }
+
+    function toggleAdminMode() {
+      const tr = t();
+      if (isAdmin) {
+        isAdmin = false;
+        updateAdminUI();
+        renderDirectory();
+        return;
+      }
+      const pass = prompt(tr.passPrompt);
+      if (pass === adminPassword) {
+        isAdmin = true;
+        updateAdminUI();
+        renderDirectory();
+      } else if (pass !== null) {
+        alert(tr.wrongPass);
+      }
+    }
+
+    function updateAdminUI() {
+      const tr = t();
+      const toggleBtn = document.getElementById('adminToggleBtn');
+      const addBtn = document.getElementById('adminAddBtn');
+      const exportBtn = document.getElementById('adminExportBtn');
+      const importBtn = document.getElementById('adminImportBtn');
+      const passBtn = document.getElementById('adminPassBtn');
+      const badgeText = document.getElementById('adminBadgeText');
+
+      if (isAdmin) {
+        toggleBtn.textContent = tr.adminLogout;
+        toggleBtn.classList.add('logged-in');
+        addBtn.style.display = "inline-block";
+        exportBtn.style.display = "inline-block";
+        importBtn.style.display = "inline-block";
+        passBtn.style.display = "inline-block";
+        badgeText.style.display = "inline-block";
+      } else {
+        toggleBtn.textContent = tr.adminLogin;
+        toggleBtn.classList.remove('logged-in');
+        addBtn.style.display = "none";
+        exportBtn.style.display = "none";
+        importBtn.style.display = "none";
+        passBtn.style.display = "none";
+        badgeText.style.display = "none";
+      }
+    }
+
+    function openPasswordModal() {
+      document.getElementById('oldPasswordInput').value = "";
+      document.getElementById('newPasswordInput').value = "";
+      document.getElementById('confirmPasswordInput').value = "";
+      document.getElementById('passwordModal').classList.add('open');
+    }
+
+    function closePasswordModal() {
+      document.getElementById('passwordModal').classList.remove('open');
+    }
+
+    function changeAdminPassword(e) {
+      e.preventDefault();
+      const tr = t();
+      const oldPass = document.getElementById('oldPasswordInput').value;
+      const newPass = document.getElementById('newPasswordInput').value;
+      const confirmPass = document.getElementById('confirmPasswordInput').value;
+
+      if (oldPass !== adminPassword) {
+        alert(tr.wrongPass);
+        return;
+      }
+      if (newPass !== confirmPass) {
+        alert(tr.passMismatch);
+        return;
+      }
+
+      adminPassword = newPass;
+      localStorage.setItem('dalili_admin_password', adminPassword);
+      closePasswordModal();
+      alert(tr.passUpdated);
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      updateJobSubfilterVisibility();
+      renderDirectory();
+    }
+
+    function toggleFeaturedDate() {
+      const checked = document.getElementById('placeFeatured').checked;
+      document.getElementById('featuredDateWrapper').style.display = checked ? "block" : "none";
+    }
+
+    function toggleCategoryFields() {
+      const tr = t();
+      const cat = document.getElementById('placeCategory').value;
+      const menuGroup = document.getElementById('menuFormGroup');
+      const companyGroup = document.getElementById('companyFieldsGroup');
+      const jobGroup = document.getElementById('jobFieldsGroup');
+      const detailsGroup = document.getElementById('detailsFormGroup');
+      const specialtyLabel = document.getElementById('specialtyLabel');
+
+      menuGroup.style.display = cat === 'مطاعم وكافيهات' ? "block" : "none";
+      companyGroup.style.display = cat === 'شركات ومؤسسات' ? "block" : "none";
+      jobGroup.style.display = cat === 'وظائف' ? "block" : "none";
+      detailsGroup.style.display = (cat === 'شركات ومؤسسات' || cat === 'وظائف' || cat === 'مطاعم وكافيهات') ? "none" : "block";
+
+      if (cat === 'شركات ومؤسسات') {
+        specialtyLabel.textContent = tr.specialtyCompanyLabel;
+      } else if (cat === 'وظائف') {
+        specialtyLabel.textContent = tr.specialtyJobLabel;
+      } else {
+        specialtyLabel.textContent = tr.specialtyLabel;
+      }
+    }
+
+    function openAddModal() {
+      if (!isAdmin) return;
+      const tr = t();
+      document.getElementById('modalTitle').textContent = tr.addModalTitle;
+      document.getElementById('modalSubmitBtn').textContent = tr.savePublishBtn;
+      document.getElementById('placeForm').reset();
+      document.getElementById('editPlaceId').value = "";
+      document.getElementById('placeDistrict').value = jeddahDistricts[0];
+      document.getElementById('placeFeatured').checked = false;
+      document.getElementById('featuredDateWrapper').style.display = "none";
+      document.getElementById('placeJobType').value = "مطلوب موظف";
+      clearImageSelection();
+      toggleCategoryFields();
+      document.getElementById('placeModal').classList.add('open');
+    }
+
+    function openEditModal(id) {
+      if (!isAdmin) return;
+      const tr = t();
+      const place = places.find(p => p.id === id);
+      if (!place) return;
+
+      document.getElementById('modalTitle').textContent = tr.editModalTitle;
+      document.getElementById('modalSubmitBtn').textContent = tr.saveEditBtn;
+      document.getElementById('editPlaceId').value = place.id;
+      document.getElementById('placeName').value = place.name;
+      document.getElementById('placeCategory').value = place.category;
+      document.getElementById('placeDistrict').value = jeddahDistricts.includes(place.district) ? place.district : jeddahDistricts[0];
+      document.getElementById('placeSpecialty').value = place.specialty;
+      document.getElementById('placeJobType').value = place.jobType || "مطلوب موظف";
+      document.getElementById('placeJobDetails').value = place.jobDetails || "";
+      document.getElementById('placeCompanySector').value = place.companySector || "";
+      document.getElementById('placeCompanyBranches').value = place.companyBranches || "";
+      document.getElementById('placeRating').value = place.rating || "";
+
+      const imgVal = place.image || "";
+      currentImageData = imgVal;
+      document.getElementById('placeImage').value = imgVal.startsWith('data:image') ? "" : imgVal;
+      document.getElementById('placeImageFile').value = "";
+      updateImagePreview(imgVal);
+
+      document.getElementById('placeAddress').value = place.address;
+      document.getElementById('placeLocationUrl').value = place.locationUrl || "";
+      document.getElementById('placePhone').value = place.phone;
+      document.getElementById('placeHours').value = place.hours || "";
+      document.getElementById('placeDesc').value = place.desc || "";
+      document.getElementById('placeMenu').value = place.menu || "";
+      document.getElementById('placeDetails').value = place.details || "";
+
+      const isFeat = !!place.isFeatured;
+      document.getElementById('placeFeatured').checked = isFeat;
+      document.getElementById('featuredDateWrapper').style.display = isFeat ? "block" : "none";
+      document.getElementById('placeFeaturedUntil').value = place.featuredUntil || "";
+
+      toggleCategoryFields();
+      document.getElementById('placeModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('placeModal').classList.remove('open');
+    }
+
+    function savePlace(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+
+      const editId = document.getElementById('editPlaceId').value;
+      const isFeatured = document.getElementById('placeFeatured').checked;
+      const featuredUntil = isFeatured ? document.getElementById('placeFeaturedUntil').value : "";
+      const category = document.getElementById('placeCategory').value;
+      const urlField = document.getElementById('placeImage').value.trim();
+      const finalImage = urlField || currentImageData;
+
+      const placeData = {
+        name: document.getElementById('placeName').value.trim(),
+        category,
+        district: document.getElementById('placeDistrict').value,
+        specialty: document.getElementById('placeSpecialty').value.trim(),
+        rating: document.getElementById('placeRating').value.trim(),
+        jobType: category === 'وظائف' ? document.getElementById('placeJobType').value : "",
+        jobDetails: category === 'وظائف' ? document.getElementById('placeJobDetails').value.trim() : "",
+        companySector: category === 'شركات ومؤسسات' ? document.getElementById('placeCompanySector').value.trim() : "",
+        companyBranches: category === 'شركات ومؤسسات' ? document.getElementById('placeCompanyBranches').value.trim() : "",
+        image: finalImage,
+        address: document.getElementById('placeAddress').value.trim(),
+        locationUrl: document.getElementById('placeLocationUrl').value.trim(),
+        phone: document.getElementById('placePhone').value.trim(),
+        hours: document.getElementById('placeHours').value.trim(),
+        desc: document.getElementById('placeDesc').value.trim(),
+        menu: category === 'مطاعم وكافيهات' ? document.getElementById('placeMenu').value.trim() : "",
+        details: category === 'مطاعم وكافيهات' ? "" : document.getElementById('placeDetails').value.trim(),
+        isFeatured,
+        featuredUntil
+      };
+
+      if (editId) {
+        const index = places.findIndex(p => p.id === Number(editId));
+        if (index !== -1) places[index] = { ...places[index], ...placeData };
+      } else {
+        places.unshift({ id: Date.now(), ...placeData });
+      }
+
+      savePlaces();
+      closeModal();
+      renderDirectory();
+    }
+
+    function deletePlace(id) {
+      if (!isAdmin) return;
+      const place = places.find(p => p.id === id);
+      if (!place) return;
+      if (confirm(t().confirmDelete(place.name))) {
+        places = places.filter(p => p.id !== id);
+        savePlaces();
+        renderDirectory();
+      }
+    }
+
+    function getMapLink(place) {
+      if (place.locationUrl && place.locationUrl.trim()) return place.locationUrl.trim();
+      const query = encodeURIComponent(`${place.name} ${place.district || ''} ${place.address} جدة`);
+      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+    }
+
+    function openProfileModal(id) {
+      const tr = t();
+      const place = places.find(p => p.id === id);
+      if (!place) return;
+
+      const cleanPhone = place.phone.replace(/[^0-9]/g, '');
+      const waPhone = cleanPhone.startsWith('05') ? '966' + cleanPhone.slice(1) : cleanPhone;
+      const mapUrl = getMapLink(place);
+      const featuredNow = isPlaceCurrentlyFeatured(place);
+
+      let extraSection = "";
+      if (place.category === 'مطاعم وكافيهات') {
+        extraSection = `
+          <div class="menu-section">
+            <h4>${tr.menuHeader}</h4>
+            ${place.menu ? place.menu : tr.noMenuText}
+          </div>`;
+      } else if (place.category === 'شركات ومؤسسات') {
+        extraSection = `
+          <div class="company-section">
+            <h4>${tr.companyHeader}</h4>
+            <strong>${tr.companySectorPrefix}</strong> ${place.companySector || place.specialty || tr.notSpecified}
+            ${place.companyBranches ? `\n\n<strong>${tr.companyBranchesPrefix}</strong>\n${place.companyBranches}` : ''}
+          </div>`;
+      } else if (place.category === 'وظائف') {
+        const jtLabel = place.jobType ? (tr.jobTypeLabels[place.jobType] || place.jobType) : '';
+        extraSection = `
+          <div class="job-section">
+            <h4>${tr.jobHeader}</h4>
+            ${jtLabel ? `<strong>${tr.jobTypePrefix}</strong> ${jtLabel}\n\n` : ''}${place.jobDetails || place.desc || tr.notSpecified}
+          </div>`;
+      } else if (place.details) {
+        extraSection = `
+          <div class="services-section">
+            <h4>${tr.servicesHeader}</h4>
+            ${place.details}
+          </div>`;
+      }
+
+      document.getElementById('profileContent').innerHTML = `
+        <div class="modal-header">
+          <div>
+            <div class="badges-row" style="margin-bottom:0.35rem;">
+              <span class="badge">${tr.categories[place.category] || place.category}</span>
+              ${place.district ? `<span class="badge district-badge">🏘️ ${place.district}</span>` : ''}
+              ${place.rating ? `<span class="badge rating-badge">⭐ ${place.rating}</span>` : ''}
+              ${featuredNow ? `<span class="badge featured-badge">${tr.featuredProfileBadge}</span>` : ''}
+            </div>
+            <h2>${place.name}</h2>
+          </div>
+          <button class="close-btn" onclick="closeProfileModal()">&times;</button>
+        </div>
+
+        ${place.image ? `<img src="${place.image}" alt="${place.name}" class="profile-hero">` : ''}
+
+        <p class="specialty">${place.specialty}</p>
+        ${place.desc ? `<p style="margin-bottom: 0.75rem; color: #334155;">${place.desc}</p>` : ''}
+
+        <div class="location-box">
+          <div>
+            <strong style="color:#166534; display:block; font-size:0.9rem;">${tr.locationBoxTitle}</strong>
+            <span style="font-size:0.88rem; color:#1e293b;">${place.district ? `${place.district} - ` : ''}${place.address}</span>
+          </div>
+          <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="location-link-btn">${tr.openLocationBtn}</a>
+        </div>
+
+        <ul class="meta-list" style="border-top:none; padding-top:0;">
+          <li><strong>${tr.hoursPrefix}</strong> ${place.hours || tr.notSpecified}</li>
+          <li><strong>${tr.phonePrefix}</strong> ${place.phone}</li>
+        </ul>
+
+        ${extraSection}
+
+        <div class="actions" style="grid-template-columns: 1fr 1fr; margin-top: 1rem;">
+          <a href="tel:${cleanPhone}" class="action-btn btn-call" style="padding: 0.65rem;">${tr.directCallBtn}</a>
+          <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa" style="padding: 0.65rem;">${tr.directWaBtn}</a>
+        </div>
+      `;
+
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('open');
+    }
+
+    function renderDirectory() {
+      const tr = t();
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const selectedDistrict = document.getElementById('districtFilter').value;
+      const grid = document.getElementById('directoryGrid');
+
+      const filtered = places.filter(p => {
+        const matchesCat = currentCategory === 'الكل' || p.category === currentCategory;
+        const matchesDistrict = selectedDistrict === 'الكل' || p.district === selectedDistrict;
+        const matchesJobType = currentCategory !== 'وظائف' || currentJobType === 'الكل' || p.jobType === currentJobType;
+        const searchableText = [
+          p.name, p.specialty, p.district, p.address, p.desc, p.menu, p.details,
+          p.companySector, p.companyBranches, p.jobType, p.jobDetails, p.rating
+        ].filter(Boolean).join(' ').toLowerCase();
+        const matchesQuery = !query || searchableText.includes(query);
+        return matchesCat && matchesDistrict && matchesJobType && matchesQuery;
+      });
+
+      filtered.sort((a, b) => {
+        const aFeat = isPlaceCurrentlyFeatured(a) ? 1 : 0;
+        const bFeat = isPlaceCurrentlyFeatured(b) ? 1 : 0;
+        if (bFeat !== aFeat) return bFeat - aFeat;
+        return b.id - a.id;
+      });
+
+      document.getElementById('resultsCount').textContent = tr.resultsCount(filtered.length);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>${tr.noResults}</h3></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(place => {
+        const cleanPhone = place.phone.replace(/[^0-9]/g, '');
+        const waPhone = cleanPhone.startsWith('05') ? '966' + cleanPhone.slice(1) : cleanPhone;
+        const mapUrl = getMapLink(place);
+        const isEmergency = place.category === 'طوارئ';
+        const featuredNow = isPlaceCurrentlyFeatured(place);
+
+        const adminBar = isAdmin ? `
+          <div class="admin-card-tools">
+            <span style="font-size:0.78rem; font-weight:700; color:${featuredNow ? '#b45309' : '#64748b'};">
+              ${featuredNow ? tr.featuredUntilStatus(place.featuredUntil) : tr.normalStatus}
+            </span>
+            <div style="display:flex; gap:0.35rem;">
+              <button class="tool-btn btn-edit" onclick="openEditModal(${place.id})">${tr.editBtn}</button>
+              <button class="tool-btn btn-delete" onclick="deletePlace(${place.id})">${tr.deleteBtn}</button>
+            </div>
+          </div>
+        ` : '';
+
+        let jobBadge = '';
+        if (place.category === 'وظائف' && place.jobType) {
+          const jtText = tr.jobTypeLabels[place.jobType] || place.jobType;
+          jobBadge = place.jobType === 'مطلوب موظف'
+            ? `<span class="badge job-hiring">${jtText}</span>`
+            : `<span class="badge job-seeking">${jtText}</span>`;
+        }
+
+        return `
+          <article class="card ${featuredNow ? 'featured' : ''}">
+            ${adminBar}
+            ${place.image ? `<img src="${place.image}" alt="${place.name}" class="card-cover" onclick="openProfileModal(${place.id})">` : ''}
+            <div class="card-body">
+              <div>
+                <div class="badges-row">
+                  ${featuredNow ? `<span class="badge featured-badge">${tr.featuredBadge}</span>` : ''}
+                  <span class="badge ${isEmergency ? 'emergency' : ''}">${tr.categories[place.category] || place.category}</span>
+                  ${place.district ? `<span class="badge district-badge">🏘️ ${place.district}</span>` : ''}
+                  ${place.rating ? `<span class="badge rating-badge">⭐ ${place.rating}</span>` : ''}
+                  ${jobBadge}
+                </div>
+                <h3 onclick="openProfileModal(${place.id})">${place.name}</h3>
+                <div class="specialty">${place.specialty}</div>
+                ${place.desc ? `<p class="desc">${place.desc}</p>` : ''}
+                <ul class="meta-list">
+                  <li><strong>${tr.addressPrefix}</strong> ${place.address}</li>
+                  ${place.hours ? `<li><strong>${tr.hoursPrefix}</strong> ${place.hours}</li>` : ''}
+                  <li><strong>${tr.phonePrefix}</strong> ${place.phone}</li>
+                </ul>
+              </div>
+
+              <div>
+                <button class="btn-profile" onclick="openProfileModal(${place.id})">${tr.viewProfile}</button>
+                <div class="actions">
+                  <a href="tel:${cleanPhone}" class="action-btn btn-call">${tr.callBtn}</a>
+                  <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">${tr.waBtn}</a>
+                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="action-btn btn-map">${tr.mapBtn}</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    applyLanguage();
+  </script>
+</body>
+</html>
