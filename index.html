@@ -17,6 +17,7 @@
       --danger: #dc2626;
       --success: #16a34a;
       --purple: #7c3aed;
+      --teal-sub: #0d9488;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -270,10 +271,16 @@
       min-width: 190px;
     }
 
-    .job-subfilter { display: none; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; }
-    .job-subfilter.visible { display: flex; }
+    .job-subfilter, .rental-subfilter {
+      display: none;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .job-subfilter.visible, .rental-subfilter.visible { display: flex; }
 
-    .job-sub-btn {
+    .job-sub-btn, .rental-sub-btn {
       background: #fff;
       border: 1px solid #cbd5e1;
       color: var(--text);
@@ -286,6 +293,53 @@
     }
 
     .job-sub-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .rental-sub-btn.active { background: var(--teal-sub); color: #fff; border-color: var(--teal-sub); }
+
+    .client-rating-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+      margin: 0.75rem 0;
+    }
+
+    .client-rating-box h4 {
+      font-size: 0.9rem;
+      color: #92400e;
+      margin-bottom: 0.45rem;
+    }
+
+    .client-stars-row {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .client-star-btn {
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+      color: #b45309;
+      padding: 0.38rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+
+    .client-star-btn:hover, .client-star-btn.selected {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .client-rating-status {
+      font-size: 0.8rem;
+      color: #78350f;
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
 
     .stats-bar {
       display: flex;
@@ -341,9 +395,11 @@
     .badge.featured-badge { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .badge.district-badge { background: #e0f2fe; color: #075985; }
     .badge.rating-badge { background: #fef9c3; color: #854d0e; }
+    .badge.stars-badge { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
     .badge.views-badge { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
     .badge.job-hiring { background: #ede9fe; color: #5b21b6; }
     .badge.job-seeking { background: #dcfce7; color: #166534; }
+    .badge.rental-badge { background: #ccfbf1; color: #0f766e; }
 
     .card h3 { font-size: 1.12rem; margin-bottom: 0.25rem; color: var(--text); cursor: pointer; }
     .card h3:hover { color: var(--primary); }
@@ -448,7 +504,7 @@
 
     .profile-hero { width: 100%; height: 210px; object-fit: cover; border-radius: 12px; margin-bottom: 0.9rem; border: 1px solid var(--border); }
 
-    .menu-section, .company-section, .job-section, .services-section {
+    .menu-section, .company-section, .job-section, .services-section, .rental-section {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -461,6 +517,7 @@
     .menu-section h4 { color: #b45309; margin-bottom: 0.4rem; }
     .company-section h4 { color: #1e40af; margin-bottom: 0.4rem; }
     .job-section h4 { color: #5b21b6; margin-bottom: 0.4rem; }
+    .rental-section h4 { color: #0f766e; margin-bottom: 0.4rem; }
     .services-section h4 { color: var(--primary-dark); margin-bottom: 0.4rem; }
 
     .location-box {
@@ -510,14 +567,14 @@
         <button class="btn-admin" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 دخول الإدارة</button>
       </div>
     </div>
-    <h1 id="heroTitle">دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، المطارات، وإيجار السيارات</h1>
+    <h1 id="heroTitle">دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، الإيجارات، المستشفيات، المطارات، وإيجار السيارات</h1>
     <p id="heroSub">فلترة حسب الحي والقسم، مع بيانات خرائط جوجل، المطارات، وإيجار السيارات في جدة</p>
   </header>
 
   <div class="search-wrapper">
     <div class="search-box">
       <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="ابحث بالاسم، التخصص، حي في جدة، مطار، إيجار سيارات، مدرسة، كافيه أو مستشفى..." oninput="renderDirectory()">
+      <input type="text" id="searchInput" placeholder="ابحث بالاسم، التخصص، حي في جدة، مطار، إيجار سيارات، مكاتب، شقق، مدرسة أو مستشفى..." oninput="renderDirectory()">
     </div>
   </div>
 
@@ -591,6 +648,12 @@
       <button class="job-sub-btn" id="jobSubSeeking" onclick="selectJobType('باحث عن عمل')">🙋 باحث عن عمل</button>
     </div>
 
+    <div class="rental-subfilter" id="rentalSubfilter">
+      <button class="rental-sub-btn active" id="rentalSubAll" onclick="selectRentalType('الكل')">الكل</button>
+      <button class="rental-sub-btn" id="rentalSubOffices" onclick="selectRentalType('إيجار مكاتب')">🏢 إيجار مكاتب</button>
+      <button class="rental-sub-btn" id="rentalSubApartments" onclick="selectRentalType('إيجار شقق')">🏬 إيجار شقق</button>
+    </div>
+
     <div class="stats-bar">
       <span id="resultsCount">عدد النتائج: 0</span>
       <div>
@@ -662,6 +725,7 @@
             <option value="تموينات ومتاجر" id="optGrocery">تموينات ومتاجر</option>
             <option value="مدارس" id="optSchools">مدارس</option>
             <option value="وظائف" id="optJobs">وظائف</option>
+            <option value="إيجارات" id="optRentals">إيجارات</option>
             <option value="شركات ومؤسسات" id="optCompanies">شركات ومؤسسات</option>
             <option value="مستشفيات وعيادات وصيدليات" id="optMedical">مستشفيات وعيادات وصيدليات</option>
             <option value="خدمات وصيانة" id="optServices">خدمات وصيانة</option>
@@ -695,6 +759,16 @@
           </div>
         </div>
 
+        <div id="rentalFieldsGroup" style="display: none; background: #f0fdfa; padding: 0.85rem; border-radius: 10px; border: 1px solid #99f6e4; margin-bottom: 0.85rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label id="rentalTypeLabel" style="color: #0f766e;">نوع الإيجار *</label>
+            <select id="placeRentalType">
+              <option value="إيجار مكاتب" id="optRentalOffices">🏢 إيجار مكاتب</option>
+              <option value="إيجار شقق" id="optRentalApartments">🏬 إيجار شقق</option>
+            </select>
+          </div>
+        </div>
+
         <div id="companyFieldsGroup" style="display: none; background: #eff6ff; padding: 0.85rem; border-radius: 10px; border: 1px solid #bfdbfe; margin-bottom: 0.85rem;">
           <div class="form-group">
             <label id="companySectorLabel" style="color: #1e40af;">مجال الشركة</label>
@@ -717,7 +791,7 @@
         </div>
 
         <div class="form-group">
-          <label id="ratingInputLabel">⭐ تقييم خرائط جوجل (اختياري)</label>
+          <label id="ratingInputLabel">⭐ تقييم خرائط جوجل / نص إضافي (اختياري)</label>
           <input type="text" id="placeRating" placeholder="مثال: 4.7/5 (12.4K تقييم)">
         </div>
 
@@ -782,6 +856,10 @@
     let currentImageData = "";
     let currentLang = localStorage.getItem('dalili_lang') || 'ar';
     let currentJobType = 'الكل';
+    let currentRentalType = 'الكل';
+
+    const USER_RATINGS_KEY = 'dalili_jeddah_user_ratings_v1';
+    let userRatingsMap = JSON.parse(localStorage.getItem(USER_RATINGS_KEY)) || {};
 
     const VISITOR_STATS_KEY = 'dalili_jeddah_visitor_stats_v1';
     let visitorStats = JSON.parse(localStorage.getItem(VISITOR_STATS_KEY)) || {
@@ -796,13 +874,13 @@
         dir: 'rtl',
         langBtn: 'English',
         logo: '📍 دليل جدة',
-        heroTitle: 'دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، المستشفيات، المطارات، وإيجار السيارات',
+        heroTitle: 'دليل جدة الشامل للمطاعم، الكافيهات، التموينات، المدارس، الشركات، الإيجارات، المستشفيات، المطارات، وإيجار السيارات',
         heroSub: 'فلترة حسب الحي والقسم، مع بيانات خرائط جوجل، المطارات، وإيجار السيارات في جدة',
-        searchPlaceholder: 'ابحث بالاسم، التخصص، حي في جدة، مطار، إيجار سيارات، مدرسة، كافيه أو مستشفى...',
+        searchPlaceholder: 'ابحث بالاسم، التخصص، حي في جدة، مطار، إيجار سيارات، مكاتب، شقق، مدرسة أو مستشفى...',
         waBannerTitle: '📢 هل ترغب في إضافة نشاطك التجاري أو إعلانك في دليل جدة؟',
         waBannerSub: 'تواصل معنا مباشرة عبر واتساب لإرسال بياناتك، وسيتم مراجعتها ونشرها في الدليل في أسرع وقت.',
         waBannerBtnText: 'أرسل بياناتك عبر واتساب',
-        waTemplateMsg: `السلام عليكم، أرغب في إضافة إعلان / مكان جديد في دليل جدة، وهذه هي البيانات:\n\n- الاسم / عنوان الإعلان: \n- القسم (مطعم/تموينات/مدرسة/شركة/وظيفة/مستشفى/مطار/إيجار سيارات): \n- الحي في جدة: \n- التخصص الدقيق: \n- العنوان التفصيلي / الشارع: \n- رابط اللوكيشن (Google Maps): \n- رقم التواصل / الواتساب: \n- مواعيد العمل: \n- الأسعار / تفاصيل إضافية: `,
+        waTemplateMsg: `السلام عليكم، أرغب في إضافة إعلان / مكان جديد في دليل جدة، وهذه هي البيانات:\n\n- الاسم / عنوان الإعلان: \n- القسم (مطعم/تموينات/مدرسة/شركة/وظيفة/إيجارات/مستشفى/مطار/إيجار سيارات): \n- الحي في جدة: \n- التخصص الدقيق: \n- العنوان التفصيلي / الشارع: \n- رابط اللوكيشن (Google Maps): \n- رقم التواصل / الواتساب: \n- مواعيد العمل: \n- الأسعار / تفاصيل إضافية: `,
         analyticsBtn: '📊 الإحصائيات',
         analyticsTitle: '📊 لوحة متابعة الزوار ومشاهدات الإعلانات (خاصة بالإدارة فقط)',
         hideAnalyticsBtn: 'إخفاء اللوحة',
@@ -817,6 +895,9 @@
         thAdDistrict: 'الحي',
         thAdViews: 'إجمالي المشاهدات',
         viewsBadgeText: (n) => `👁️ ${n} مشاهدة`,
+        clientRateTitle: '⭐ قيّم تجربتك (من نجمة إلى 5 نجوم)',
+        clientRateSaved: (stars, avg, count) => `تقييمك الحالي: ${stars} من 5 نجوم | المتوسط: ${avg}/5 (${count} تقييم عميل)`,
+        clientRatePrompt: (avg, count) => count > 0 ? `متوسط تقييم العملاء: ${avg}/5 (${count} تقييم) — اضغط على النجمة لتقييم المكان` : 'كن أول عميل يقيّم هذا المكان من 1 إلى 5 نجوم',
         districtFilterLabel: '🏘️ فلتر أحياء جدة:',
         allDistrictsOption: 'كل أحياء جدة',
         districtFormLabel: 'حي جدة *',
@@ -833,6 +914,9 @@
         jobSubAll: 'الكل',
         jobSubHiring: '📢 مطلوب موظف',
         jobSubSeeking: '🙋 باحث عن عمل',
+        rentalSubAll: 'الكل',
+        rentalSubOffices: '🏢 إيجار مكاتب',
+        rentalSubApartments: '🏬 إيجار شقق',
         resultsCount: (n) => `عدد النتائج: ${n}`,
         noResults: 'لا توجد نتائج مطابقة لبحثك أو للحي المحدد.',
         viewProfile: '👁️ عرض البروفيل',
@@ -856,6 +940,8 @@
         companyBranchesPrefix: 'الفروع / العيون والمواقع:',
         jobHeader: '💼 تفاصيل الإعلان الوظيفي',
         jobTypePrefix: 'نوع الإعلان:',
+        rentalHeader: '🏠 تفاصيل الإيجار',
+        rentalTypePrefix: 'نوع الإيجار:',
         servicesHeader: '📌 تفاصيل الخدمات والأقسام والفروع',
         locationBoxTitle: '📍 اللوكيشن والعنوان',
         openLocationBtn: 'فتح اللوكيشن ↗',
@@ -881,15 +967,19 @@
         specialtyLabel: 'التخصص الدقيق *',
         specialtyCompanyLabel: 'التخصص / النشاط الرئيسي *',
         specialtyJobLabel: 'المسمى الوظيفي / التخصص *',
+        specialtyRentalLabel: 'نوع العقار / المساحة / السعر *',
         jobTypeLabel: 'نوع الإعلان الوظيفي *',
         optHiring: '📢 مطلوب موظف (إعلان وظيفة)',
         optSeeking: '🙋 باحث عن عمل (طلب وظيفة)',
         jobDetailsLabel: 'تفاصيل الوظيفة / المؤهلات والخبرات / الراتب',
+        rentalTypeLabel: 'نوع الإيجار *',
+        optRentalOffices: '🏢 إيجار مكاتب',
+        optRentalApartments: '🏬 إيجار شقق',
         companySectorLabel: 'مجال الشركة',
         companyBranchesLabel: 'عيون الشركة / فروعها ومراكزها الرئيسية',
         menuInputLabel: '📋 قائمة المنيو والأسعار (خاصة بالمطاعم والكافيهات)',
         detailsInputLabel: 'تفاصيل الخدمات أو المراحل الدراسية أو الأقسام أو الفروع',
-        ratingInputLabel: '⭐ تقييم خرائط جوجل (اختياري)',
+        ratingInputLabel: '⭐ تقييم خرائط جوجل / نص إضافي (اختياري)',
         imageInputLabel: '📷 صورة المكان أو الشعار (من الجهاز أو عبر رابط)',
         imageCompressNote: 'يتم تصغير الصورة تلقائياً لتكون خفيفة وسريعة الحفظ.',
         clearImgBtn: 'حذف الصورة',
@@ -904,12 +994,17 @@
           'مطلوب موظف': '📢 مطلوب موظف',
           'باحث عن عمل': '🙋 باحث عن عمل'
         },
+        rentalTypeLabels: {
+          'إيجار مكاتب': '🏢 إيجار مكاتب',
+          'إيجار شقق': '🏬 إيجار شقق'
+        },
         categories: {
           'الكل': 'الكل',
           'مطاعم وكافيهات': '🍽️ مطاعم وكافيهات',
           'تموينات ومتاجر': '🛒 تموينات ومتاجر',
           'مدارس': '🏫 مدارس',
           'وظائف': '💼 وظائف',
+          'إيجارات': '🏠 إيجارات',
           'شركات ومؤسسات': '🏢 شركات ومؤسسات',
           'مستشفيات وعيادات وصيدليات': '🏥 مستشفيات وعيادات وصيدليات',
           'خدمات وصيانة': '🛠️ خدمات وصيانة',
@@ -922,6 +1017,7 @@
           'تموينات ومتاجر': 'تموينات ومتاجر',
           'مدارس': 'مدارس',
           'وظائف': 'وظائف',
+          'إيجارات': 'إيجارات',
           'شركات ومؤسسات': 'شركات ومؤسسات',
           'مستشفيات وعيادات وصيدليات': 'مستشفيات وعيادات وصيدليات',
           'خدمات وصيانة': 'خدمات وصيانة',
@@ -934,9 +1030,9 @@
         dir: 'ltr',
         langBtn: 'عربي',
         logo: '📍 Jeddah Directory',
-        heroTitle: 'Jeddah Complete Guide: Restaurants, Cafes, Groceries, Schools, Companies, Hospitals, Airports & Car Rental',
+        heroTitle: 'Jeddah Complete Guide: Restaurants, Cafes, Groceries, Schools, Companies, Rentals, Hospitals, Airports & Car Rental',
         heroSub: 'Filter by Jeddah district & category with Google Maps details, airports, and car rentals in Jeddah',
-        searchPlaceholder: 'Search by name, specialty, Jeddah district, airport, car rental, school, cafe or hospital...',
+        searchPlaceholder: 'Search by name, specialty, Jeddah district, airport, car rental, offices, apartments, school or hospital...',
         waBannerTitle: '📢 Want to add your business or listing to Jeddah Directory?',
         waBannerSub: 'Message us directly on WhatsApp with your details for quick review and publishing.',
         waBannerBtnText: 'Submit via WhatsApp',
@@ -955,6 +1051,9 @@
         thAdDistrict: 'District',
         thAdViews: 'Total Views',
         viewsBadgeText: (n) => `👁️ ${n} views`,
+        clientRateTitle: '⭐ Rate Your Experience (1 to 5 Stars)',
+        clientRateSaved: (stars, avg, count) => `Your rating: ${stars}/5 stars | Average: ${avg}/5 (${count} customer ratings)`,
+        clientRatePrompt: (avg, count) => count > 0 ? `Customer average: ${avg}/5 (${count} ratings) — Tap a star to rate` : 'Be the first customer to rate this listing (1–5 stars)',
         districtFilterLabel: '🏘️ Jeddah District Filter:',
         allDistrictsOption: 'All Jeddah Districts',
         districtFormLabel: 'Jeddah District *',
@@ -971,6 +1070,9 @@
         jobSubAll: 'All',
         jobSubHiring: '📢 Hiring',
         jobSubSeeking: '🙋 Job Seeker',
+        rentalSubAll: 'All',
+        rentalSubOffices: '🏢 Office Rentals',
+        rentalSubApartments: '🏬 Apartment Rentals',
         resultsCount: (n) => `Results found: ${n}`,
         noResults: 'No matching results found for your search or selected district.',
         viewProfile: '👁️ View Profile',
@@ -994,6 +1096,8 @@
         companyBranchesPrefix: 'Branches & Key Locations:',
         jobHeader: '💼 Job / Candidate Details',
         jobTypePrefix: 'Listing Type:',
+        rentalHeader: '🏠 Rental Details',
+        rentalTypePrefix: 'Rental Type:',
         servicesHeader: '📌 Services, Departments & Branches',
         locationBoxTitle: '📍 Location & Address',
         openLocationBtn: 'Open Location ↗',
@@ -1019,15 +1123,19 @@
         specialtyLabel: 'Specialty *',
         specialtyCompanyLabel: 'Main Business Activity *',
         specialtyJobLabel: 'Job Title / Specialty *',
+        specialtyRentalLabel: 'Property Type, Area or Price *',
         jobTypeLabel: 'Job Listing Type *',
         optHiring: '📢 Hiring (Job Opening)',
         optSeeking: '🙋 Job Seeker (Looking for Work)',
         jobDetailsLabel: 'Job Details, Qualifications, Experience or Salary',
+        rentalTypeLabel: 'Rental Type *',
+        optRentalOffices: '🏢 Office Rentals',
+        optRentalApartments: '🏬 Apartment Rentals',
         companySectorLabel: 'Company Sector',
         companyBranchesLabel: 'Company Branches & Key Hubs',
         menuInputLabel: '📋 Menu & Prices (Restaurants & Cafes only)',
         detailsInputLabel: 'Services, Grade Levels, Departments or Branches',
-        ratingInputLabel: '⭐ Google Maps Rating (optional)',
+        ratingInputLabel: '⭐ Google Maps Rating / Extra Note (optional)',
         imageInputLabel: '📷 Photo or Logo (Upload from device or paste URL)',
         imageCompressNote: 'Uploaded images are automatically resized for fast loading.',
         clearImgBtn: 'Remove Image',
@@ -1042,12 +1150,17 @@
           'مطلوب موظف': '📢 Hiring',
           'باحث عن عمل': '🙋 Job Seeker'
         },
+        rentalTypeLabels: {
+          'إيجار مكاتب': '🏢 Office Rentals',
+          'إيجار شقق': '🏬 Apartment Rentals'
+        },
         categories: {
           'الكل': 'All',
           'مطاعم وكافيهات': '🍽️ Restaurants & Cafes',
           'تموينات ومتاجر': '🛒 Groceries & Stores',
           'مدارس': '🏫 Schools',
           'وظائف': '💼 Jobs',
+          'إيجارات': '🏠 Rentals',
           'شركات ومؤسسات': '🏢 Companies',
           'مستشفيات وعيادات وصيدليات': '🏥 Hospitals & Clinics',
           'خدمات وصيانة': '🛠️ Services & Maintenance',
@@ -1060,6 +1173,7 @@
           'تموينات ومتاجر': 'Groceries & Stores',
           'مدارس': 'Schools',
           'وظائف': 'Jobs',
+          'إيجارات': 'Rentals',
           'شركات ومؤسسات': 'Companies',
           'مستشفيات وعيادات وصيدليات': 'Hospitals & Clinics',
           'خدمات وصيانة': 'Services & Maintenance',
@@ -1078,6 +1192,9 @@
         "district": "عام / جميع الأحياء",
         "specialty": "مطار دولي وإيجار سيارات ومواصلات",
         "rating": "",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
         "address": "شمال مدينة جدة - طريق المدينة المنورة / المطار",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=King+Abdulaziz+International+Airport+Jeddah",
@@ -1090,12 +1207,55 @@
         "views": 0
       },
       {
+        "id": 8001,
+        "name": "مكاتب إدارية جاهزة للإيجار - حي الشرفية",
+        "category": "إيجارات",
+        "district": "الشرفية",
+        "specialty": "مكاتب مفروشة وغير مفروشة للشركات والأفراد",
+        "rentalType": "إيجار مكاتب",
+        "rating": "",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
+        "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80",
+        "address": "طريق المدينة المنورة، الشرفية، جدة",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Offices+for+rent+Al+Sharafeyah+Jeddah",
+        "phone": "0572400831",
+        "hours": "السبت - الخميس: 9:00 ص - 7:00 م",
+        "desc": "مكاتب تجارية وإدارية في موقع حيوي بالشرفية مع مواقف وخدمات قريبة.",
+        "details": "• عقود سنوية وشهرية حسب التوفر\n• مناسبة للشركات الناشئة والمكاتب الاستشارية",
+        "views": 0
+      },
+      {
+        "id": 8002,
+        "name": "شقق سكنية للإيجار - حي السلامة",
+        "category": "إيجارات",
+        "district": "السلامة",
+        "specialty": "شقق غرفتين وصالة وثلاث غرف للعائلات",
+        "rentalType": "إيجار شقق",
+        "rating": "",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
+        "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+        "address": "حي السلامة، جدة",
+        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Apartments+for+rent+Al+Salamah+Jeddah",
+        "phone": "0572400831",
+        "hours": "يومياً: 10:00 ص - 9:00 م",
+        "desc": "شقق سكنية في حي السلامة قريبة من الخدمات والمدارس والطرق الرئيسية.",
+        "details": "• تشطيب حديث ومواقف قريبة\n• خيارات دفع مرنة بحسب العقد",
+        "views": 0
+      },
+      {
         "id": 7001,
         "name": "مكاتب إيجار السيارات - مطار الملك عبدالعزيز الدولي (JED)",
         "category": "إيجار سيارات",
         "district": "عام / جميع الأحياء",
         "specialty": "تأجير سيارات في المطار واستلام وتسليم",
         "rating": "",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
         "address": "مطار الملك عبدالعزيز الدولي - صالات القدوم ومنطقة تأجير السيارات، جدة",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=Car+Rental+King+Abdulaziz+International+Airport+Jeddah",
@@ -1114,6 +1274,9 @@
         "district": "الشرفية",
         "specialty": "تأجير سيارات يومي وشهري وسنوي في جدة",
         "rating": "",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
         "address": "الشرفية وطرق جدة الرئيسية - جدة",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=Car+Rental+Al+Sharafeyah+Jeddah",
@@ -1130,8 +1293,12 @@
         "district": "الشرفية",
         "specialty": "بروست",
         "rating": "",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "jobType": "",
         "jobDetails": "",
+        "rentalType": "",
         "companySector": "",
         "companyBranches": "",
         "image": "",
@@ -1153,6 +1320,9 @@
         "district": "السلامة",
         "specialty": "مقهى ومحمصة قهوة مختصة",
         "rating": "4.7/5 (12.4K تقييم)",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
         "address": "شارع اليمامة، السلامة، جدة 23524",
         "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJaTJCH3vawxURN9mjoTUmRF4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
@@ -1171,6 +1341,9 @@
         "district": "الحمراء",
         "specialty": "كافيه ولاونج ومشروبات",
         "rating": "4.9/5 (224 تقييم)",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
         "address": "الفضل، الحمراء، جدة 23324",
         "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-7YBqabPwxURDV9muTU8YL4?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
@@ -1183,66 +1356,15 @@
         "views": 0
       },
       {
-        "id": 1003,
-        "name": "Alert Speciality Coffee",
-        "category": "مطاعم وكافيهات",
-        "district": "الحمراء",
-        "specialty": "قهوة مختصة",
-        "rating": "4.3/5 (1.9K تقييم)",
-        "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
-        "address": "شارع فلسطين، الحمراء، جدة 23321",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4y0XV4zPwxURw2o4i34u2Uk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0561201325",
-        "hours": "الأحد - الخميس: 7:00 ص - 11:30 م | الجمعة: 1:00 م - 11:30 م | السبت: 9:00 ص - 11:30 م",
-        "desc": "مقهى قهوة مختصة في شارع فلسطين بحي الحمراء.",
-        "menu": "• مشروبات الإسبريسو والقهوة المقطرة\n• مشروبات باردة وحلى",
-        "isFeatured": false,
-        "featuredUntil": "",
-        "views": 0
-      },
-      {
-        "id": 1004,
-        "name": "كافيسيتو",
-        "category": "مطاعم وكافيهات",
-        "district": "الحمراء",
-        "specialty": "كافيه وقهوة ومشروبات",
-        "rating": "4.9/5 (1.2K تقييم)",
-        "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80",
-        "address": "طريق الكورنيش الفرعي، الحمراء، جدة 23321",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJz27r_6HPwxUR6bHvZxEuNsk?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0558899379",
-        "hours": "الأحد - الخميس: 8:00 ص - 3:00 ص | الجمعة: 3:00 م - 2:00 ص | السبت: 9:00 ص - 3:00 ص",
-        "desc": "كافيه على طريق الكورنيش الفرعي بحي الحمراء.",
-        "menu": "• مشروبات ساخنة وباردة\n• حلى ومخبوزات",
-        "isFeatured": false,
-        "featuredUntil": "",
-        "views": 0
-      },
-      {
-        "id": 1005,
-        "name": "رَوْنَه محمصة وقهوة مختصة",
-        "category": "مطاعم وكافيهات",
-        "district": "الشرفية",
-        "specialty": "محمصة وقهوة مختصة",
-        "rating": "4.5/5 (1.4K تقييم)",
-        "image": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80",
-        "address": "8079 طريق المدينة المنورة، الشرفية، جدة 22234",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJPWifpgLPwxURS2Wg2UQXI1g?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0532822655",
-        "hours": "السبت - الأربعاء: 6:00 ص - 12:00 ص | الخميس - الجمعة: 6:00 ص - 1:00 ص",
-        "desc": "محمصة ومقهى قهوة مختصة في حي الشرفية.",
-        "menu": "• قهوة مختصة ومحاصيل متنوعة\n• مشروبات وحلى",
-        "isFeatured": false,
-        "featuredUntil": "",
-        "views": 0
-      },
-      {
         "id": 2001,
         "name": "المركز الطبي الدولي",
         "category": "مستشفيات وعيادات وصيدليات",
         "district": "الرويس",
         "specialty": "مستشفى ومركز طبي متكامل",
         "rating": "4.4/5 (7.8K تقييم)",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80",
         "address": "6803 نور الهدى، الرويس، جدة 23214",
         "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5zibzpfPwxURIwXy4ySN-TM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
@@ -1253,76 +1375,15 @@
         "views": 0
       },
       {
-        "id": 2002,
-        "name": "مستشفى الدكتور سليمان فقيه",
-        "category": "مستشفيات وعيادات وصيدليات",
-        "district": "الحمراء",
-        "specialty": "مستشفى وعيادات تخصصية وطوارئ",
-        "rating": "4.1/5 (12.1K تقييم)",
-        "image": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
-        "address": "شارع فلسطين، الحمراء، جدة 23323",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrTyA_OzPwxURne_-VAXFiro?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "920012777",
-        "hours": "24 ساعة",
-        "desc": "مستشفى متكامل في شارع فلسطين بحي الحمراء.",
-        "details": "• طوارئ 24 ساعة وعيادات استشارية متعددة التخصصات\n• مختبرات وأشعة وصيدلية",
-        "views": 0
-      },
-      {
-        "id": 2003,
-        "name": "مستشفى جدة الوطني الجديد",
-        "category": "مستشفيات وعيادات وصيدليات",
-        "district": "الحمراء",
-        "specialty": "مستشفى وخدمات طبية وعيادات",
-        "rating": "3.9/5 (1.2K تقييم)",
-        "image": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
-        "address": "4554 وزارة الداخلية، جدة 23324",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNVp9Qe_PwxURZcRx4B6hqcE?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0126675000",
-        "hours": "24 ساعة",
-        "desc": "مستشفى يقدم خدمات الطوارئ والعيادات والرعاية الطبية.",
-        "details": "• أقسام الطوارئ والعيادات\n• خدمات تشخيصية وعلاجية",
-        "views": 0
-      },
-      {
-        "id": 2004,
-        "name": "مستشفى الملك فهد العام",
-        "category": "مستشفيات وعيادات وصيدليات",
-        "district": "الأندلس",
-        "specialty": "مستشفى عام وخدمات صحية وطوارئ",
-        "rating": "3.0/5 (2.6K تقييم)",
-        "image": "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=800&q=80",
-        "address": "3447 المستشفى العام، الأندلس، جدة 23325",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrb5kguLPwxURkc-0W_t9-Rs?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0126606111",
-        "hours": "24 ساعة",
-        "desc": "مستشفى عام في حي الأندلس بجدة.",
-        "details": "• أقسام الطوارئ والعيادات والرعاية العامة",
-        "views": 0
-      },
-      {
-        "id": 2005,
-        "name": "مستشفى الدكتور بخش",
-        "category": "مستشفيات وعيادات وصيدليات",
-        "district": "الشرفية",
-        "specialty": "مستشفى وعيادات طبية وطوارئ",
-        "rating": "3.1/5 (2.0K تقييم)",
-        "image": "https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=800&q=80",
-        "address": "أنس بن مالك، الشرفية، جدة 23216",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNx694MvPwxURt9EIQvLhc9w?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "920009596",
-        "hours": "24 ساعة",
-        "desc": "مستشفى في حي الشرفية بجدة.",
-        "details": "• طوارئ 24 ساعة وعيادات متعددة التخصصات",
-        "views": 0
-      },
-      {
         "id": 3001,
         "name": "مدارس إشبيليا العالمية",
         "category": "مدارس",
         "district": "الشرفية",
         "specialty": "مدرسة عالمية",
         "rating": "",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
         "address": "خالد بن الوليد، الشرفية، جدة 22234",
         "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJiRoDva_PwxURzteG237Dh4g?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
@@ -1333,92 +1394,15 @@
         "views": 0
       },
       {
-        "id": 3002,
-        "name": "مدارس البراعم الخاصة",
-        "category": "مدارس",
-        "district": "الشرفية",
-        "specialty": "مدرسة خاصة",
-        "rating": "",
-        "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
-        "address": "8151 عمر بن الخطاب، الشرفية، جدة 22234",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJg6QUoKXPwxURTC9ZGZzmGzs?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0547742009",
-        "hours": "الأحد - الخميس: 7:00 ص - 2:00 م",
-        "desc": "مدرسة خاصة في حي الشرفية بجدة.",
-        "details": "• دوام مدرسي من الأحد إلى الخميس (7:00 ص - 2:00 م)",
-        "views": 0
-      },
-      {
-        "id": 3003,
-        "name": "مدارس الحمراء المميزة العالمية",
-        "category": "مدارس",
-        "district": "الرويس",
-        "specialty": "مدرسة عالمية",
-        "rating": "4.5/5 (46 تقييم)",
-        "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
-        "address": "أبو المحاسن يوسف، الرويس، جدة 23211",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJB-1HU5vPwxUR8yOQwQQExWM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0126570324",
-        "hours": "الأحد - الخميس: 7:15 ص - 2:15 م",
-        "desc": "مدرسة عالمية في حي الرويس بجدة.",
-        "details": "• الدوام: الأحد - الخميس (7:15 ص - 2:15 م)",
-        "views": 0
-      },
-      {
-        "id": 3004,
-        "name": "مدرسة الكون العالمية",
-        "category": "مدارس",
-        "district": "الرويس",
-        "specialty": "مدرسة عالمية",
-        "rating": "",
-        "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
-        "address": "فيض الرضا، الرويس، جدة 23213",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJOZAsfJfPwxURe9f3g2Qx2JI?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0555848722",
-        "hours": "الأحد - الخميس: 9:00 ص - 2:00 م | السبت: 9:00 ص - 4:00 م",
-        "desc": "مدرسة عالمية في حي الرويس بجدة.",
-        "details": "• موقع إلكتروني: gis.sch.sa",
-        "views": 0
-      },
-      {
-        "id": 3005,
-        "name": "مدارس لغات جدة العالمية (Jeddah Grammar International School)",
-        "category": "مدارس",
-        "district": "بني مالك",
-        "specialty": "مدرسة لغات وعالمية",
-        "rating": "",
-        "image": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80",
-        "address": "طريق الأمير متعب بن عبدالعزيز، بني مالك، جدة 23232",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsQxK6uDRwxURUpKS28Kez_0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0543621700",
-        "hours": "الأحد - الخميس: 8:00 ص - 3:00 م | السبت: 12:30 م - 3:00 م",
-        "desc": "مدرسة لغات وعالمية في حي بني مالك بجدة.",
-        "details": "• موقع إلكتروني: jgis-sa.com",
-        "views": 0
-      },
-      {
-        "id": 4001,
-        "name": "الوفاء هايبر ماركت البغدادية",
-        "category": "تموينات ومتاجر",
-        "district": "البغدادية الغربية",
-        "specialty": "هايبر ماركت ومواد غذائية وتموينات",
-        "rating": "4.5/5 (918 تقييم)",
-        "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
-        "address": "طريق الملك عبدالله، البغدادية الغربية، جدة 22234",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ88_io6vPwxURBbhNLNvDgMM?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0538660509",
-        "hours": "السبت - الأربعاء: 8:00 ص - 2:00 ص | الخميس - الجمعة: 8:00 ص - 2:30 ص",
-        "desc": "هايبر ماركت ومواد غذائية في حي البغدادية الغربية بجدة.",
-        "details": "• مواد غذائية وتموينية ومنتجات منزلية",
-        "views": 0
-      },
-      {
         "id": 4002,
         "name": "لولو هايبر ماركت الشرفية",
         "category": "تموينات ومتاجر",
         "district": "الشرفية",
         "specialty": "هايبر ماركت ومتجر شامل ومواد غذائية",
         "rating": "4.2/5 (6.3K تقييم)",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=800&q=80",
         "address": "الشرفية، جدة 23214",
         "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJl43pbuLPwxURkgoBzI5IeQY?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
@@ -1429,59 +1413,14 @@
         "views": 0
       },
       {
-        "id": 4003,
-        "name": "سوبرماركت فرش مارت (FRESH MART)",
-        "category": "تموينات ومتاجر",
-        "district": "الشرفية",
-        "specialty": "سوبرماركت وتموينات ومواد غذائية",
-        "rating": "4.9/5 (8 تقييمات)",
-        "image": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80",
-        "address": "خالد بن الوليد، طريق الملك عبدالله، جدة 23216",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2dAJt_7PwxUR3O6tKzThZP0?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "0545906859",
-        "hours": "24 ساعة",
-        "desc": "سوبرماركت وتموينات مفتوح 24 ساعة في جدة.",
-        "details": "• مواد غذائية وتموينات على مدار الساعة",
-        "views": 0
-      },
-      {
-        "id": 4004,
-        "name": "سوبرماركت بيك اند غو (Pick and Go)",
-        "category": "تموينات ومتاجر",
-        "district": "الشرفية",
-        "specialty": "سوبرماركت وتموينات سريعة",
-        "rating": "5.0/5 (5 تقييمات)",
-        "image": "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=800&q=80",
-        "address": "طريق الملك عبدالله، الشرفية، جدة 23216",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJs2peCQDPwxURVBk3wuC2rGo?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "8002440000",
-        "hours": "24 ساعة",
-        "desc": "سوبرماركت وتموينات في حي الشرفية مفتوح 24 ساعة.",
-        "details": "• مواد غذائية ومشروبات واحتياجات يومية",
-        "views": 0
-      },
-      {
-        "id": 4005,
-        "name": "الراية مواد غذائية",
-        "category": "تموينات ومتاجر",
-        "district": "الشرفية",
-        "specialty": "أسواق مواد غذائية وتموينات",
-        "rating": "3.8/5 (2.0K تقييم)",
-        "image": "https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=800&q=80",
-        "address": "عثمان بن عفان، الشرفية، جدة 23218",
-        "locationUrl": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8YIcq8XPwxUROhVeN7oXstc?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-        "phone": "8002440422",
-        "hours": "يومياً: 6:00 ص - 3:00 ص",
-        "desc": "مواد غذائية وتموينات في حي الشرفية بجدة.",
-        "details": "• مواد غذائية ومنتجات تموينية واستهلاكية",
-        "views": 0
-      },
-      {
         "id": 101,
         "name": "مطعم البيك (ALBAIK)",
         "category": "مطاعم وكافيهات",
         "district": "الشرفية",
         "specialty": "دجاج بروست ومأكولات بحرية",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80",
         "address": "حي الشرفية - طريق الملك فهد",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=ALBAIK+Al+Sharafeyah+Jeddah",
@@ -1494,40 +1433,6 @@
         "views": 0
       },
       {
-        "id": 102,
-        "name": "مطعم الرومانسية",
-        "category": "مطاعم وكافيهات",
-        "district": "الروضة",
-        "specialty": "مأكولات سعودية ومندي ومظبي",
-        "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
-        "address": "حي الروضة - شارع الأمير سلطان",
-        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Al+Romansiah+Al+Rawdah+Jeddah",
-        "phone": "920000144",
-        "hours": "11:30 صباحاً - 1:00 ليلاً",
-        "desc": "جلسات للعائلات والأفراد، مندي ومظبي ومضغوط وولائم.",
-        "menu": "• نصف حبة دجاج مظبي مع أرز: 26 ريال\n• نفر لحم مندي بلدي: 68 ريال\n• حاشي مضغوط (نفر): 58 ريال\n• كنافة بالقشطة: 12 ريال",
-        "isFeatured": false,
-        "featuredUntil": "",
-        "views": 0
-      },
-      {
-        "id": 103,
-        "name": "عنوان القهوة (Coffee Address)",
-        "category": "مطاعم وكافيهات",
-        "district": "الزهراء",
-        "specialty": "قهوة مختصة ومشروبات باردة وحلى",
-        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
-        "address": "حي الزهراء - شارع حراء",
-        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Coffee+Address+Jeddah",
-        "phone": "920012345",
-        "hours": "6:00 صباحاً - 2:00 ليلاً",
-        "desc": "قهوة اليوم، سبانش لاتيه، ومخبوزات طازجة مع خدمة طلبات السيارة.",
-        "menu": "• قهوة اليوم (V60 / مقطرة): 12 ريال\n• آيس سبانش لاتيه: 18 ريال\n• فلات وايت / كورتادو: 15 ريال\n• كوكيز بلجيكي / كيكة العسل: 16 ريال",
-        "isFeatured": false,
-        "featuredUntil": "",
-        "views": 0
-      },
-      {
         "id": 501,
         "name": "مطلوب محاسب / مدقق حسابات - دوام كامل",
         "category": "وظائف",
@@ -1535,28 +1440,15 @@
         "specialty": "محاسبة ومالية وإدارة قيود",
         "jobType": "مطلوب موظف",
         "jobDetails": "• خبرة عملية في المحاسبة وإعداد التقارير\n• إجادة العمل على Excel والقوائم المالية\n• الدوام: فترة صباحية (الأحد - الخميس)",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "",
         "address": "حي الشرفية - جدة",
         "locationUrl": "",
         "phone": "0500000101",
         "hours": "9:00 صباحاً - 5:00 مساءً",
         "desc": "فرصة وظيفية بدوام كامل في جدة للعمل في قسم الحسابات.",
-        "views": 0
-      },
-      {
-        "id": 502,
-        "name": "باحث عن عمل - محاسب رواتب وإداري",
-        "category": "وظائف",
-        "district": "عام / جميع الأحياء",
-        "specialty": "محاسبة الرواتب، الشؤون الإدارية، وإكسل",
-        "jobType": "باحث عن عمل",
-        "jobDetails": "• خبرة في متابعة الرواتب، الفواتير الشهرية، والتقارير\n• متمكن من جداول البيانات والتنظيم الإداري\n• جاهز للعمل الفوري في جدة",
-        "image": "",
-        "address": "جدة - متاح لجميع الأحياء",
-        "locationUrl": "",
-        "phone": "0500000102",
-        "hours": "متاح يومياً للتواصل",
-        "desc": "متفرغ وجاهز للمقابلات الشخصية أو العمل عن بُعد.",
         "views": 0
       },
       {
@@ -1567,6 +1459,9 @@
         "specialty": "الطاقة والبتروكيماويات",
         "companySector": "الطاقة المتكاملة والنفط والغاز والبتروكيماويات",
         "companyBranches": "• المكاتب والمنشآت بالمنطقة الغربية / جدة\n• مصفاة جدة ومرافق التوزيع والخدمات اللوجستية",
+        "ratingSum": 0,
+        "ratingCount": 0,
+        "avgStarRating": 0,
         "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
         "address": "جدة - المنطقة الغربية",
         "locationUrl": "https://www.google.com/maps/search/?api=1&query=Saudi+Aramco+Jeddah",
@@ -1575,38 +1470,6 @@
         "desc": "من كبرى شركات الطاقة والكيماويات المتكاملة عالمياً.",
         "isFeatured": true,
         "featuredUntil": "2027-12-31",
-        "views": 0
-      },
-      {
-        "id": 202,
-        "name": "مجموعة صافولا (Savola Group)",
-        "category": "شركات ومؤسسات",
-        "district": "الشاطئ",
-        "specialty": "الأغذية والتجزئة",
-        "companySector": "الصناعات الغذائية والزيوت والسكر وتجارة التجزئة",
-        "companyBranches": "• المقر الرئيسي - حي الشاطئ، جدة\n• المصانع والمنشآت الغذائية بالمنطقة الغربية",
-        "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
-        "address": "حي الشاطئ - طريق الكورنيش، جدة",
-        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Savola+Group+Headquarters+Jeddah",
-        "phone": "0126570000",
-        "hours": "الأحد - الخميس: 8:00 صباحاً - 5:00 مساءً",
-        "desc": "إحدى أبرز مجموعات الاستثمار في قطاع الأغذية والتجزئة في المنطقة.",
-        "views": 0
-      },
-      {
-        "id": 204,
-        "name": "البنك الأهلي السعودي (SNB)",
-        "category": "شركات ومؤسسات",
-        "district": "الفيصلية",
-        "specialty": "الخدمات المصرفية والمالية",
-        "companySector": "الصيرفة التجارية، الخدمات المصرفية للأفراد والشركات، وإدارة الثروات",
-        "companyBranches": "• المقر الرئيسي - برج الأهلي، طريق الملك عبدالله، جدة\n• فروع ومراكز خدمة العملاء في أحياء جدة",
-        "image": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=800&q=80",
-        "address": "طريق الملك عبدالله - حي الفيصلية، جدة",
-        "locationUrl": "https://www.google.com/maps/search/?api=1&query=Saudi+National+Bank+Head+Office+Jeddah",
-        "phone": "920001000",
-        "hours": "الأحد - الخميس: 9:30 صباحاً - 4:30 مساءً",
-        "desc": "مؤسسة مالية تقدم حلولاً مصرفية وتمويلية متكاملة.",
         "views": 0
       },
       {
@@ -1620,22 +1483,11 @@
         "hours": "24 ساعة",
         "desc": "الرقم الموحد للطوارئ الأمنية والطبية والإنقاذ.",
         "views": 0
-      },
-      {
-        "id": 404,
-        "name": "الإسعاف - الهلال الأحمر (997)",
-        "category": "طوارئ",
-        "district": "عام / جميع الأحياء",
-        "specialty": "الحالات الطبية والإسعافية الطارئة",
-        "address": "جدة وجميع مدن المملكة",
-        "phone": "997",
-        "hours": "24 ساعة",
-        "desc": "لطلب الإسعاف الطبي الفوري في الحالات الطارئة.",
-        "views": 0
       }
     ];
-const STORAGE_KEY = 'dalili_jeddah_v13';
-    let storedPlaces = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dalili_jeddah_v12') || localStorage.getItem('dalili_jeddah_v11'));
+
+    const STORAGE_KEY = 'dalili_jeddah_v15';
+    let storedPlaces = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dalili_jeddah_v14') || localStorage.getItem('dalili_jeddah_v13'));
     let places = storedPlaces || [...initialPlaces];
 
     if (Array.isArray(storedPlaces)) {
@@ -1650,6 +1502,56 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
     let currentCategory = 'الكل';
 
     function t() { return i18n[currentLang]; }
+
+    function getPlaceRatingStats(place) {
+      const count = Number(place.ratingCount) || 0;
+      const sum = Number(place.ratingSum) || 0;
+      const avg = count > 0 ? Number((sum / count).toFixed(1)) : (Number(place.avgStarRating) || 0);
+      return { count, sum, avg };
+    }
+
+    function formatStarBadge(place) {
+      const { count, avg } = getPlaceRatingStats(place);
+      if (avg <= 0 && count <= 0) return '';
+      const rounded = Math.max(1, Math.min(5, Math.round(avg)));
+      const filled = '★'.repeat(rounded);
+      const empty = '☆'.repeat(5 - rounded);
+      const countLabel = count > 0 ? ` (${count})` : '';
+      return `<span class="badge stars-badge">${filled}${empty} ${avg}/5${countLabel}</span>`;
+    }
+
+    async function submitClientStarRating(placeId, newStars) {
+      const stars = Math.max(1, Math.min(5, Number(newStars) || 0));
+      const place = places.find(p => p.id === placeId);
+      if (!place) return;
+
+      const key = String(placeId);
+      const prevUserStar = Number(userRatingsMap[key]) || 0;
+      let count = Number(place.ratingCount) || 0;
+      let sum = Number(place.ratingSum) || 0;
+
+      if (prevUserStar > 0 && count > 0) {
+        sum = Math.max(0, sum - prevUserStar) + stars;
+      } else {
+        sum += stars;
+        count += 1;
+      }
+
+      userRatingsMap[key] = stars;
+      localStorage.setItem(USER_RATINGS_KEY, JSON.stringify(userRatingsMap));
+
+      place.ratingSum = sum;
+      place.ratingCount = count;
+      place.avgStarRating = count > 0 ? Number((sum / count).toFixed(1)) : 0;
+
+      savePlaces();
+      renderDirectory();
+      await openProfileModal(placeId, true);
+
+      if (window.cloudSync && window.cloudSync.upsertPlace) {
+        await window.cloudSync.upsertPlace(place);
+      }
+    }
 
     function updateWhatsAppBanner() {
       const tr = t();
@@ -1748,6 +1650,9 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       document.getElementById('jobSubAll').textContent = tr.jobSubAll;
       document.getElementById('jobSubHiring').textContent = tr.jobSubHiring;
       document.getElementById('jobSubSeeking').textContent = tr.jobSubSeeking;
+      document.getElementById('rentalSubAll').textContent = tr.rentalSubAll;
+      document.getElementById('rentalSubOffices').textContent = tr.rentalSubOffices;
+      document.getElementById('rentalSubApartments').textContent = tr.rentalSubApartments;
       document.getElementById('passModalTitle').textContent = tr.passModalTitle;
       document.getElementById('oldPassLabel').textContent = tr.oldPassLabel;
       document.getElementById('newPassLabel').textContent = tr.newPassLabel;
@@ -1761,6 +1666,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       document.getElementById('optGrocery').textContent = tr.catOptions['تموينات ومتاجر'];
       document.getElementById('optSchools').textContent = tr.catOptions['مدارس'];
       document.getElementById('optJobs').textContent = tr.catOptions['وظائف'];
+      document.getElementById('optRentals').textContent = tr.catOptions['إيجارات'];
       document.getElementById('optCompanies').textContent = tr.catOptions['شركات ومؤسسات'];
       document.getElementById('optMedical').textContent = tr.catOptions['مستشفيات وعيادات وصيدليات'];
       document.getElementById('optServices').textContent = tr.catOptions['خدمات وصيانة'];
@@ -1771,6 +1677,9 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       document.getElementById('optHiring').textContent = tr.optHiring;
       document.getElementById('optSeeking').textContent = tr.optSeeking;
       document.getElementById('jobDetailsLabel').textContent = tr.jobDetailsLabel;
+      document.getElementById('rentalTypeLabel').textContent = tr.rentalTypeLabel;
+      document.getElementById('optRentalOffices').textContent = tr.optRentalOffices;
+      document.getElementById('optRentalApartments').textContent = tr.optRentalApartments;
       document.getElementById('companySectorLabel').textContent = tr.companySectorLabel;
       document.getElementById('companyBranchesLabel').textContent = tr.companyBranchesLabel;
       document.getElementById('menuInputLabel').textContent = tr.menuInputLabel;
@@ -1791,6 +1700,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       renderAnalyticsDashboard();
       renderCategories();
       updateJobSubfilterVisibility();
+      updateRentalSubfilterVisibility();
       renderDirectory();
     }
 
@@ -1802,7 +1712,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
 
     function renderCategories() {
       const tr = t();
-      const keys = ['الكل', 'مطاعم وكافيهات', 'تموينات ومتاجر', 'مدارس', 'وظائف', 'شركات ومؤسسات', 'مستشفيات وعيادات وصيدليات', 'خدمات وصيانة', 'مطارات', 'إيجار سيارات', 'طوارئ'];
+      const keys = ['الكل', 'مطاعم وكافيهات', 'تموينات ومتاجر', 'مدارس', 'وظائف', 'إيجارات', 'شركات ومؤسسات', 'مستشفيات وعيادات وصيدليات', 'خدمات وصيانة', 'مطارات', 'إيجار سيارات', 'طوارئ'];
       document.getElementById('categoriesContainer').innerHTML = keys.map(key => {
         const isActive = currentCategory === key ? 'active' : '';
         const isEmergency = key === 'طوارئ' ? 'emergency-tab' : '';
@@ -1821,6 +1731,18 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
     }
 
     function selectJobType(type) { currentJobType = type; updateJobSubfilterVisibility(); renderDirectory(); }
+
+    function updateRentalSubfilterVisibility() {
+      const sub = document.getElementById('rentalSubfilter');
+      if (currentCategory === 'إيجارات') sub.classList.add('visible');
+      else { sub.classList.remove('visible'); currentRentalType = 'الكل'; }
+      document.querySelectorAll('.rental-sub-btn').forEach(b => b.classList.remove('active'));
+      if (currentRentalType === 'الكل') document.getElementById('rentalSubAll').classList.add('active');
+      if (currentRentalType === 'إيجار مكاتب') document.getElementById('rentalSubOffices').classList.add('active');
+      if (currentRentalType === 'إيجار شقق') document.getElementById('rentalSubApartments').classList.add('active');
+    }
+
+    function selectRentalType(type) { currentRentalType = type; updateRentalSubfilterVisibility(); renderDirectory(); }
 
     function savePlaces() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(places)); }
@@ -1966,7 +1888,13 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       adminPassword = newPass; localStorage.setItem('dalili_admin_password', adminPassword); closePasswordModal(); alert(tr.passUpdated);
     }
 
-    function selectCategory(cat) { currentCategory = cat; renderCategories(); updateJobSubfilterVisibility(); renderDirectory(); }
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      updateJobSubfilterVisibility();
+      updateRentalSubfilterVisibility();
+      renderDirectory();
+    }
 
     function toggleFeaturedDate() {
       document.getElementById('featuredDateWrapper').style.display = document.getElementById('placeFeatured').checked ? "block" : "none";
@@ -1977,8 +1905,13 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       document.getElementById('menuFormGroup').style.display = cat === 'مطاعم وكافيهات' ? "block" : "none";
       document.getElementById('companyFieldsGroup').style.display = cat === 'شركات ومؤسسات' ? "block" : "none";
       document.getElementById('jobFieldsGroup').style.display = cat === 'وظائف' ? "block" : "none";
+      document.getElementById('rentalFieldsGroup').style.display = cat === 'إيجارات' ? "block" : "none";
       document.getElementById('detailsFormGroup').style.display = (cat === 'شركات ومؤسسات' || cat === 'وظائف' || cat === 'مطاعم وكافيهات') ? "none" : "block";
-      document.getElementById('specialtyLabel').textContent = cat === 'شركات ومؤسسات' ? tr.specialtyCompanyLabel : (cat === 'وظائف' ? tr.specialtyJobLabel : tr.specialtyLabel);
+
+      if (cat === 'شركات ومؤسسات') document.getElementById('specialtyLabel').textContent = tr.specialtyCompanyLabel;
+      else if (cat === 'وظائف') document.getElementById('specialtyLabel').textContent = tr.specialtyJobLabel;
+      else if (cat === 'إيجارات') document.getElementById('specialtyLabel').textContent = tr.specialtyRentalLabel;
+      else document.getElementById('specialtyLabel').textContent = tr.specialtyLabel;
     }
 
     function openAddModal() {
@@ -1992,6 +1925,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       document.getElementById('placeFeatured').checked = false;
       document.getElementById('featuredDateWrapper').style.display = "none";
       document.getElementById('placeJobType').value = "مطلوب موظف";
+      document.getElementById('placeRentalType').value = "إيجار مكاتب";
       clearImageSelection(); toggleCategoryFields();
       document.getElementById('placeModal').classList.add('open');
     }
@@ -2009,6 +1943,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       document.getElementById('placeSpecialty').value = place.specialty;
       document.getElementById('placeJobType').value = place.jobType || "مطلوب موظف";
       document.getElementById('placeJobDetails').value = place.jobDetails || "";
+      document.getElementById('placeRentalType').value = place.rentalType || "إيجار مكاتب";
       document.getElementById('placeCompanySector').value = place.companySector || "";
       document.getElementById('placeCompanyBranches').value = place.companyBranches || "";
       document.getElementById('placeRating').value = place.rating || "";
@@ -2051,6 +1986,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
         rating: document.getElementById('placeRating').value.trim(),
         jobType: category === 'وظائف' ? document.getElementById('placeJobType').value : "",
         jobDetails: category === 'وظائف' ? document.getElementById('placeJobDetails').value.trim() : "",
+        rentalType: category === 'إيجارات' ? document.getElementById('placeRentalType').value : "",
         companySector: category === 'شركات ومؤسسات' ? document.getElementById('placeCompanySector').value.trim() : "",
         companyBranches: category === 'شركات ومؤسسات' ? document.getElementById('placeCompanyBranches').value.trim() : "",
         image: finalImage,
@@ -2072,7 +2008,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
           places[index] = targetItem;
         }
       } else {
-        targetItem = { id: Date.now(), views: 0, ...placeData };
+        targetItem = { id: Date.now(), views: 0, ratingSum: 0, ratingCount: 0, avgStarRating: 0, ...placeData };
         places.unshift(targetItem);
       }
 
@@ -2105,22 +2041,34 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${place.district || ''} ${place.address} جدة`)}`;
     }
 
-    async function openProfileModal(id) {
+    async function openProfileModal(id, skipViewIncrement = false) {
       const tr = t(), place = places.find(p => p.id === id);
       if (!place) return;
-      place.views = (Number(place.views) || 0) + 1;
-      savePlaces();
-      renderAnalyticsDashboard();
-      renderDirectory();
 
-      if (window.cloudSync && window.cloudSync.updatePlaceViews) {
-        await window.cloudSync.updatePlaceViews(place.id, place.views);
+      if (!skipViewIncrement) {
+        place.views = (Number(place.views) || 0) + 1;
+        savePlaces();
+        renderAnalyticsDashboard();
+        renderDirectory();
+        if (window.cloudSync && window.cloudSync.updatePlaceViews) {
+          await window.cloudSync.updatePlaceViews(place.id, place.views);
+        }
       }
 
       const cleanPhone = place.phone.replace(/[^0-9]/g, '');
       const waPhone = cleanPhone.startsWith('05') ? '966' + cleanPhone.slice(1) : cleanPhone;
       const mapUrl = getMapLink(place);
       const featuredNow = isPlaceCurrentlyFeatured(place);
+
+      const { count: rCount, avg: rAvg } = getPlaceRatingStats(place);
+      const userStar = Number(userRatingsMap[String(place.id)]) || 0;
+      const starButtonsHtml = [1, 2, 3, 4, 5].map(num => {
+        const selectedClass = userStar === num ? 'selected' : '';
+        return `<button type="button" class="client-star-btn ${selectedClass}" onclick="submitClientStarRating(${place.id}, ${num})">${'★'.repeat(num)} (${num})</button>`;
+      }).join('');
+      const ratingStatusText = userStar > 0
+        ? tr.clientRateSaved(userStar, rAvg, rCount)
+        : tr.clientRatePrompt(rAvg, rCount);
 
       let extraSection = "";
       if (place.category === 'مطاعم وكافيهات') {
@@ -2130,6 +2078,9 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
       } else if (place.category === 'وظائف') {
         const jtLabel = place.jobType ? (tr.jobTypeLabels[place.jobType] || place.jobType) : '';
         extraSection = `<div class="job-section"><h4>${tr.jobHeader}</h4>${jtLabel ? `<strong>${tr.jobTypePrefix}</strong> ${jtLabel}\n\n` : ''}${place.jobDetails || place.desc || tr.notSpecified}</div>`;
+      } else if (place.category === 'إيجارات') {
+        const rtLabel = place.rentalType ? (tr.rentalTypeLabels[place.rentalType] || place.rentalType) : '';
+        extraSection = `<div class="rental-section"><h4>${tr.rentalHeader}</h4>${rtLabel ? `<strong>${tr.rentalTypePrefix}</strong> ${rtLabel}\n\n` : ''}${place.details || place.desc || tr.notSpecified}</div>`;
       } else if (place.details) {
         extraSection = `<div class="services-section"><h4>${tr.servicesHeader}</h4>${place.details}</div>`;
       }
@@ -2140,6 +2091,7 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
             <div class="badges-row" style="margin-bottom:0.35rem;">
               <span class="badge">${tr.categories[place.category] || place.category}</span>
               ${place.district ? `<span class="badge district-badge">🏘️ ${place.district}</span>` : ''}
+              ${formatStarBadge(place)}
               ${place.rating ? `<span class="badge rating-badge">⭐ ${place.rating}</span>` : ''}
               <span class="badge views-badge">${tr.viewsBadgeText(place.views || 0)}</span>
               ${featuredNow ? `<span class="badge featured-badge">${tr.featuredProfileBadge}</span>` : ''}
@@ -2151,6 +2103,11 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
         ${place.image ? `<img src="${place.image}" alt="${place.name}" class="profile-hero">` : ''}
         <p class="specialty">${place.specialty}</p>
         ${place.desc ? `<p style="margin-bottom: 0.75rem; color: #334155;">${place.desc}</p>` : ''}
+        <div class="client-rating-box">
+          <h4>${tr.clientRateTitle}</h4>
+          <div class="client-stars-row">${starButtonsHtml}</div>
+          <div class="client-rating-status">${ratingStatusText}</div>
+        </div>
         <div class="location-box">
           <div>
             <strong style="color:#166534; display:block; font-size:0.9rem;">${tr.locationBoxTitle}</strong>
@@ -2183,8 +2140,10 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
         const matchesCat = currentCategory === 'الكل' || p.category === currentCategory;
         const matchesDistrict = selectedDistrict === 'الكل' || p.district === selectedDistrict;
         const matchesJobType = currentCategory !== 'وظائف' || currentJobType === 'الكل' || p.jobType === currentJobType;
-        const searchableText = [p.name, p.specialty, p.district, p.address, p.desc, p.menu, p.details, p.companySector, p.companyBranches, p.jobType, p.jobDetails, p.rating].filter(Boolean).join(' ').toLowerCase();
-        return matchesCat && matchesDistrict && matchesJobType && (!query || searchableText.includes(query));
+        const matchesRentalType = currentCategory !== 'إيجارات' || currentRentalType === 'الكل' || p.rentalType === currentRentalType;
+        const { avg } = getPlaceRatingStats(p);
+        const searchableText = [p.name, p.specialty, p.district, p.address, p.desc, p.menu, p.details, p.companySector, p.companyBranches, p.jobType, p.jobDetails, p.rentalType, p.rating, avg > 0 ? `${avg} نجوم` : ''].filter(Boolean).join(' ').toLowerCase();
+        return matchesCat && matchesDistrict && matchesJobType && matchesRentalType && (!query || searchableText.includes(query));
       }).sort((a, b) => (isPlaceCurrentlyFeatured(b) ? 1 : 0) - (isPlaceCurrentlyFeatured(a) ? 1 : 0) || Number(b.id) - Number(a.id));
 
       document.getElementById('resultsCount').textContent = tr.resultsCount(filtered.length);
@@ -2207,10 +2166,13 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
             </div>
           </div>` : '';
 
-        let jobBadge = '';
+        let subBadge = '';
         if (place.category === 'وظائف' && place.jobType) {
           const jtText = tr.jobTypeLabels[place.jobType] || place.jobType;
-          jobBadge = `<span class="badge ${place.jobType === 'مطلوب موظف' ? 'job-hiring' : 'job-seeking'}">${jtText}</span>`;
+          subBadge = `<span class="badge ${place.jobType === 'مطلوب موظف' ? 'job-hiring' : 'job-seeking'}">${jtText}</span>`;
+        } else if (place.category === 'إيجارات' && place.rentalType) {
+          const rtText = tr.rentalTypeLabels[place.rentalType] || place.rentalType;
+          subBadge = `<span class="badge rental-badge">${rtText}</span>`;
         }
 
         return `
@@ -2223,9 +2185,10 @@ const STORAGE_KEY = 'dalili_jeddah_v13';
                   ${featuredNow ? `<span class="badge featured-badge">${tr.featuredBadge}</span>` : ''}
                   <span class="badge ${isEmergency ? 'emergency' : ''}">${tr.categories[place.category] || place.category}</span>
                   ${place.district ? `<span class="badge district-badge">🏘️ ${place.district}</span>` : ''}
+                  ${formatStarBadge(place)}
                   ${place.rating ? `<span class="badge rating-badge">⭐ ${place.rating}</span>` : ''}
                   <span class="badge views-badge">${tr.viewsBadgeText(totalViews)}</span>
-                  ${jobBadge}
+                  ${subBadge}
                 </div>
                 <h3 onclick="openProfileModal(${place.id})">${place.name}</h3>
                 <div class="specialty">${place.specialty}</div>
