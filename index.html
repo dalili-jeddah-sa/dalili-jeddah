@@ -785,27 +785,11 @@
 
     const VISITOR_STATS_KEY = 'dalili_jeddah_visitor_stats_v1';
     let visitorStats = JSON.parse(localStorage.getItem(VISITOR_STATS_KEY)) || {
-      daily: { "2026-12-14": 5 },
-      monthly: { "2026-12": 5 },
-      yearly: { "2026": 5 },
-      total: 5
+      daily: {},
+      monthly: {},
+      yearly: {},
+      total: 0
     };
-
-    function recordSiteVisit() {
-      const now = new Date();
-      const dayKey = now.toISOString().slice(0, 10);
-      const monthKey = now.toISOString().slice(0, 7);
-      const yearKey = now.toISOString().slice(0, 4);
-
-      if (!sessionStorage.getItem('dalili_session_counted')) {
-        visitorStats.daily[dayKey] = (visitorStats.daily[dayKey] || 0) + 1;
-        visitorStats.monthly[monthKey] = (visitorStats.monthly[monthKey] || 0) + 1;
-        visitorStats.yearly[yearKey] = (visitorStats.yearly[yearKey] || 0) + 1;
-        visitorStats.total = (visitorStats.total || 0) + 1;
-        localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(visitorStats));
-        sessionStorage.setItem('dalili_session_counted', '1');
-      }
-    }
 
     const i18n = {
       ar: {
@@ -914,8 +898,8 @@
         phoneLabel: 'رقم الهاتف / الواتساب *',
         hoursLabel: 'مواعيد العمل / وقت التواصل',
         descLabel: 'نبذة مختصرة',
-        confirmDelete: (name) => `هل أنت متأكد من حذف "${name}" نهائياً؟`,
-        confirmReset: 'هل تريد تحميل القائمة الأساسية الكاملة؟',
+        confirmDelete: (name) => `هل أنت متأكد من حذف "${name}" نهائيياً؟`,
+        confirmReset: 'هل تريد تحميل القائمة الأساسية الكاملة وإعادة مزامنتها مع السحابة؟',
         jobTypeLabels: {
           'مطلوب موظف': '📢 مطلوب موظف',
           'باحث عن عمل': '🙋 باحث عن عمل'
@@ -1053,7 +1037,7 @@
         hoursLabel: 'Working Hours / Contact Window',
         descLabel: 'Short Description',
         confirmDelete: (name) => `Are you sure you want to delete "${name}"?`,
-        confirmReset: 'Load the full default directory list?',
+        confirmReset: 'Load the full default directory list and sync to cloud?',
         jobTypeLabels: {
           'مطلوب موظف': '📢 Hiring',
           'باحث عن عمل': '🙋 Job Seeker'
@@ -1650,8 +1634,7 @@
         "views": 0
       }
     ];
-
-    const STORAGE_KEY = 'dalili_jeddah_v13';
+const STORAGE_KEY = 'dalili_jeddah_v13';
     let storedPlaces = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dalili_jeddah_v12') || localStorage.getItem('dalili_jeddah_v11'));
     let places = storedPlaces || [...initialPlaces];
 
@@ -1694,11 +1677,11 @@
       document.getElementById('statYearlyLabel').textContent = tr.statYearlyLabel;
       document.getElementById('statTotalViewsLabel').textContent = tr.statTotalViewsLabel;
 
-      document.getElementById('statDailyVal').textContent = visitorStats.daily[dayKey] || 0;
+      document.getElementById('statDailyVal').textContent = visitorStats.daily?.[dayKey] || 0;
       document.getElementById('statTodayDate').textContent = dayKey;
-      document.getElementById('statMonthlyVal').textContent = visitorStats.monthly[monthKey] || 0;
+      document.getElementById('statMonthlyVal').textContent = visitorStats.monthly?.[monthKey] || 0;
       document.getElementById('statCurrentMonth').textContent = monthKey;
-      document.getElementById('statYearlyVal').textContent = visitorStats.yearly[yearKey] || 0;
+      document.getElementById('statYearlyVal').textContent = visitorStats.yearly?.[yearKey] || 0;
       document.getElementById('statCurrentYear').textContent = yearKey;
 
       const totalViews = places.reduce((sum, p) => sum + (Number(p.views) || 0), 0);
@@ -1841,7 +1824,7 @@
 
     function savePlaces() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(places)); }
-      catch (e) { alert("تنبيه: مساحة التخزين في المتصفح ممتلئة بسبب حجم الصور."); }
+      catch (e) { console.warn("Local storage quota reached."); }
     }
 
     function exportDataJSON() {
@@ -1859,27 +1842,44 @@
 
     function triggerImportJSON() { const input = document.getElementById('importJsonInput'); input.value = ''; input.click(); }
 
-    function handleImportJSON(event) {
+    async function handleImportJSON(event) {
       const file = event.target.files[0];
       if (!file) return;
       const tr = t();
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = async function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed)) places = parsed;
           else if (parsed && Array.isArray(parsed.places)) {
             places = parsed.places;
-            if (parsed.visitorStats) { visitorStats = parsed.visitorStats; localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(visitorStats)); }
+            if (parsed.visitorStats) {
+              visitorStats = parsed.visitorStats;
+              localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(visitorStats));
+            }
           } else { alert(tr.importInvalid); return; }
-          savePlaces(); renderAnalyticsDashboard(); renderDirectory(); alert(tr.importSuccess(places.length));
+          savePlaces();
+          if (window.cloudSync && window.cloudSync.replaceAllPlaces) {
+            await window.cloudSync.replaceAllPlaces(places);
+          }
+          renderAnalyticsDashboard();
+          renderDirectory();
+          alert(tr.importSuccess(places.length));
         } catch (err) { alert(tr.importInvalid); }
       };
       reader.readAsText(file, 'utf-8');
     }
 
-    function resetToDefaultList() {
-      if (confirm(t().confirmReset)) { places = [...initialPlaces]; savePlaces(); renderAnalyticsDashboard(); renderDirectory(); }
+    async function resetToDefaultList() {
+      if (confirm(t().confirmReset)) {
+        places = [...initialPlaces];
+        savePlaces();
+        if (window.cloudSync && window.cloudSync.replaceAllPlaces) {
+          await window.cloudSync.replaceAllPlaces(places);
+        }
+        renderAnalyticsDashboard();
+        renderDirectory();
+      }
     }
 
     function compressImageFile(file, maxWidth = 800, quality = 0.72) {
@@ -2034,7 +2034,7 @@
 
     function closeModal() { document.getElementById('placeModal').classList.remove('open'); }
 
-    function savePlace(e) {
+    async function savePlace(e) {
       e.preventDefault();
       if (!isAdmin) return;
       const editId = document.getElementById('editPlaceId').value;
@@ -2064,21 +2064,39 @@
         isFeatured, featuredUntil
       };
 
+      let targetItem;
       if (editId) {
         const index = places.findIndex(p => p.id === Number(editId));
-        if (index !== -1) places[index] = { ...places[index], ...placeData };
+        if (index !== -1) {
+          targetItem = { ...places[index], ...placeData };
+          places[index] = targetItem;
+        }
       } else {
-        places.unshift({ id: Date.now(), views: 0, ...placeData });
+        targetItem = { id: Date.now(), views: 0, ...placeData };
+        places.unshift(targetItem);
       }
-      savePlaces(); closeModal(); renderAnalyticsDashboard(); renderDirectory();
+
+      savePlaces();
+      closeModal();
+      renderAnalyticsDashboard();
+      renderDirectory();
+
+      if (targetItem && window.cloudSync && window.cloudSync.upsertPlace) {
+        await window.cloudSync.upsertPlace(targetItem);
+      }
     }
 
-    function deletePlace(id) {
+    async function deletePlace(id) {
       if (!isAdmin) return;
       const place = places.find(p => p.id === id);
       if (place && confirm(t().confirmDelete(place.name))) {
         places = places.filter(p => p.id !== id);
-        savePlaces(); renderAnalyticsDashboard(); renderDirectory();
+        savePlaces();
+        renderAnalyticsDashboard();
+        renderDirectory();
+        if (window.cloudSync && window.cloudSync.deletePlace) {
+          await window.cloudSync.deletePlace(id);
+        }
       }
     }
 
@@ -2087,11 +2105,17 @@
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${place.district || ''} ${place.address} جدة`)}`;
     }
 
-    function openProfileModal(id) {
+    async function openProfileModal(id) {
       const tr = t(), place = places.find(p => p.id === id);
       if (!place) return;
       place.views = (Number(place.views) || 0) + 1;
-      savePlaces(); renderAnalyticsDashboard(); renderDirectory();
+      savePlaces();
+      renderAnalyticsDashboard();
+      renderDirectory();
+
+      if (window.cloudSync && window.cloudSync.updatePlaceViews) {
+        await window.cloudSync.updatePlaceViews(place.id, place.views);
+      }
 
       const cleanPhone = place.phone.replace(/[^0-9]/g, '');
       const waPhone = cleanPhone.startsWith('05') ? '966' + cleanPhone.slice(1) : cleanPhone;
@@ -2161,7 +2185,7 @@
         const matchesJobType = currentCategory !== 'وظائف' || currentJobType === 'الكل' || p.jobType === currentJobType;
         const searchableText = [p.name, p.specialty, p.district, p.address, p.desc, p.menu, p.details, p.companySector, p.companyBranches, p.jobType, p.jobDetails, p.rating].filter(Boolean).join(' ').toLowerCase();
         return matchesCat && matchesDistrict && matchesJobType && (!query || searchableText.includes(query));
-      }).sort((a, b) => (isPlaceCurrentlyFeatured(b) ? 1 : 0) - (isPlaceCurrentlyFeatured(a) ? 1 : 0) || b.id - a.id);
+      }).sort((a, b) => (isPlaceCurrentlyFeatured(b) ? 1 : 0) - (isPlaceCurrentlyFeatured(a) ? 1 : 0) || Number(b.id) - Number(a.id));
 
       document.getElementById('resultsCount').textContent = tr.resultsCount(filtered.length);
       if (!filtered.length) { grid.innerHTML = `<div class="empty-state"><h3>${tr.noResults}</h3></div>`; return; }
@@ -2226,8 +2250,124 @@
       }).join('');
     }
 
-    recordSiteVisit();
     applyLanguage();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      getDocs,
+      onSnapshot,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAhAE-w5ZDxAwPRH8Gu4w5oCJ3N_UXV1ds",
+      authDomain: "dalili-jeddah.firebaseapp.com",
+      projectId: "dalili-jeddah",
+      storageBucket: "dalili-jeddah.firebasestorage.app",
+      messagingSenderId: "829345038105",
+      appId: "1:829345038105:web:62805717fa5d3c0b938f88",
+      measurementId: "G-GV13KD2EEF"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const placesCol = collection(db, "places");
+    const visitorDocRef = doc(db, "stats", "visitors");
+
+    async function seedInitialPlacesIfEmpty() {
+      const snap = await getDocs(placesCol);
+      if (snap.empty) {
+        const batch = writeBatch(db);
+        initialPlaces.forEach((item) => {
+          batch.set(doc(placesCol, String(item.id)), item);
+        });
+        await batch.commit();
+      }
+    }
+
+    async function trackCloudVisit() {
+      if (sessionStorage.getItem("dalili_session_counted")) return;
+      sessionStorage.setItem("dalili_session_counted", "1");
+
+      const now = new Date();
+      const dayKey = now.toISOString().slice(0, 10);
+      const monthKey = now.toISOString().slice(0, 7);
+      const yearKey = now.toISOString().slice(0, 4);
+
+      visitorStats.daily = visitorStats.daily || {};
+      visitorStats.monthly = visitorStats.monthly || {};
+      visitorStats.yearly = visitorStats.yearly || {};
+
+      visitorStats.daily[dayKey] = (visitorStats.daily[dayKey] || 0) + 1;
+      visitorStats.monthly[monthKey] = (visitorStats.monthly[monthKey] || 0) + 1;
+      visitorStats.yearly[yearKey] = (visitorStats.yearly[yearKey] || 0) + 1;
+      visitorStats.total = (Number(visitorStats.total) || 0) + 1;
+
+      localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(visitorStats));
+      renderAnalyticsDashboard();
+
+      try {
+        await setDoc(visitorDocRef, visitorStats, { merge: true });
+      } catch (err) {
+        console.warn("Firestore visitor stat write error:", err);
+      }
+    }
+
+    window.cloudSync = {
+      async upsertPlace(place) {
+        await setDoc(doc(placesCol, String(place.id)), place);
+      },
+      async deletePlace(id) {
+        await deleteDoc(doc(placesCol, String(id)));
+      },
+      async updatePlaceViews(id, views) {
+        await setDoc(doc(placesCol, String(id)), { views: Number(views) || 0 }, { merge: true });
+      },
+      async replaceAllPlaces(newList) {
+        const currentSnap = await getDocs(placesCol);
+        const batch = writeBatch(db);
+        currentSnap.docs.forEach((d) => batch.delete(d.ref));
+        newList.forEach((item) => {
+          batch.set(doc(placesCol, String(item.id)), item);
+        });
+        await batch.commit();
+      }
+    };
+
+    onSnapshot(placesCol, (snapshot) => {
+      if (snapshot.empty) return;
+      places = snapshot.docs.map((d) => ({ id: Number(d.id) || d.id, ...d.data() }));
+      savePlaces();
+      renderAnalyticsDashboard();
+      renderDirectory();
+    }, (err) => {
+      console.warn("Firestore places listener error:", err);
+    });
+
+    onSnapshot(visitorDocRef, (docSnap) => {
+      if (docSnap.exists()) {
+        visitorStats = {
+          daily: docSnap.data().daily || {},
+          monthly: docSnap.data().monthly || {},
+          yearly: docSnap.data().yearly || {},
+          total: docSnap.data().total || 0
+        };
+        localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(visitorStats));
+        renderAnalyticsDashboard();
+      }
+    }, (err) => {
+      console.warn("Firestore stats listener error:", err);
+    });
+
+    await seedInitialPlacesIfEmpty();
+    await trackCloudVisit();
   </script>
 </body>
 </html>
