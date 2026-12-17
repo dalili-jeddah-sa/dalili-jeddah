@@ -560,6 +560,7 @@
         <button class="btn-lang" id="langToggleBtn" onclick="toggleLanguage()">English</button>
         <button class="btn-stats" id="adminStatsBtn" style="display: none;" onclick="toggleAnalyticsPanel()">📊 الإحصائيات</button>
         <button class="btn-add-open" id="adminAddBtn" style="display: none;" onclick="openAddModal()">+ إضافة إعلان / مكان</button>
+        <button class="btn-io" id="adminDistrictNavBtn" style="display: none; background: rgba(124, 58, 237, 0.85); border-color: #c4b5fd;" onclick="openAddDistrictModal()">+ إضافة حي</button>
         <button class="btn-io" id="adminExportBtn" style="display: none;" onclick="exportDataJSON()">📤 تصدير JSON</button>
         <button class="btn-io" id="adminImportBtn" style="display: none;" onclick="triggerImportJSON()">📥 استيراد JSON</button>
         <input type="file" id="importJsonInput" accept="application/json,.json" style="display: none;" onchange="handleImportJSON(event)">
@@ -639,6 +640,7 @@
       <div class="filter-group">
         <label for="districtFilter" id="districtFilterLabel">🏘️ فلتر أحياء جدة:</label>
         <select id="districtFilter" onchange="renderDirectory()"></select>
+        <button type="button" id="adminAddDistrictBtn" style="display:none; background:#0f766e; color:#fff; border:none; padding:0.45rem 0.75rem; border-radius:8px; font-size:0.84rem; font-weight:700; cursor:pointer; font-family:inherit;" onclick="openAddDistrictModal()">+ إضافة حي جديد</button>
       </div>
     </div>
 
@@ -693,6 +695,22 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="districtModal" onclick="if(event.target===this) closeDistrictModal()">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="districtModalTitle">🏘️ إضافة حي جديد في جدة</h2>
+        <button class="close-btn" onclick="closeDistrictModal()">&times;</button>
+      </div>
+      <form onsubmit="saveNewDistrict(event)">
+        <div class="form-group">
+          <label id="newDistrictNameLabel">اسم الحي الجديد *</label>
+          <input type="text" id="newDistrictNameInput" required placeholder="مثال: الصفا، المروة، الحمدانية...">
+        </div>
+        <button type="submit" class="submit-btn" id="saveDistrictBtn">إضافة الحي</button>
+      </form>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="placeModal">
     <div class="modal">
       <div class="modal-header">
@@ -731,6 +749,7 @@
             <option value="خدمات وصيانة" id="optServices">خدمات وصيانة</option>
             <option value="مطارات" id="optAirports">مطارات</option>
             <option value="إيجار سيارات" id="optCarRental">إيجار سيارات</option>
+            <option value="محطات الوقود" id="optGasStations">محطات الوقود</option>
             <option value="طوارئ" id="optEmergency">طوارئ</option>
           </select>
         </div>
@@ -843,12 +862,33 @@
   <script>
     const ADMIN_WHATSAPP_NUMBER = "966572400831";
 
-    const jeddahDistricts = [
+    const CUSTOM_DISTRICTS_KEY = 'dalili_jeddah_custom_districts_v1';
+    const defaultJeddahDistricts = [
       "الشرفية", "الحمراء", "الرويس", "السلامة", "الأندلس",
       "الروضة", "الزهراء", "البغدادية الغربية", "بني مالك", "المساعدية",
       "السليمانية", "المحمدية", "الشاطئ", "الفيصلية", "البوادي",
+      "الصفا", "المروة", "النزهة", "الربوة", "النسيم", "الحمدانية",
+      "أبحر الشمالية", "التيسير", "الأجاويد", "السنابل", "مدائن الفهد",
+      "الفلاح", "الصالحية", "عسفان", "حي الرياض", "البشائر",
+      "الفضيلة", "التعاون", "بحرة", "الحرازات", "الرحمانية", "مشرفة",
       "عام / جميع الأحياء"
     ];
+    let customDistricts = JSON.parse(localStorage.getItem(CUSTOM_DISTRICTS_KEY)) || [];
+    let jeddahDistricts = [...defaultJeddahDistricts];
+
+    function rebuildDistrictsList() {
+      const set = new Set([...defaultJeddahDistricts, ...customDistricts]);
+      if (Array.isArray(places)) {
+        places.forEach(p => {
+          if (p.district && typeof p.district === 'string' && p.district.trim()) {
+            set.add(p.district.trim());
+          }
+        });
+      }
+      const list = [...set].filter(d => d !== 'عام / جميع الأحياء').sort((a, b) => a.localeCompare(b, 'ar'));
+      list.push('عام / جميع الأحياء');
+      jeddahDistricts = list;
+    }
 
     let adminPassword = localStorage.getItem('dalili_admin_password') || "3630136";
     let isAdmin = false;
@@ -1010,6 +1050,7 @@
           'خدمات وصيانة': '🛠️ خدمات وصيانة',
           'مطارات': '✈️ مطارات',
           'إيجار سيارات': '🚗 إيجار سيارات',
+          'محطات الوقود': '⛽ محطات الوقود',
           'طوارئ': '🚨 أرقام الطوارئ'
         },
         catOptions: {
@@ -1023,6 +1064,7 @@
           'خدمات وصيانة': 'خدمات وصيانة',
           'مطارات': 'مطارات',
           'إيجار سيارات': 'إيجار سيارات',
+          'محطات الوقود': 'محطات الوقود',
           'طوارئ': 'طوارئ'
         }
       },
@@ -1166,6 +1208,7 @@
           'خدمات وصيانة': '🛠️ Services & Maintenance',
           'مطارات': '✈️ Airports',
           'إيجار سيارات': '🚗 Car Rental',
+          'محطات الوقود': '⛽ Gas Stations',
           'طوارئ': '🚨 Emergency'
         },
         catOptions: {
@@ -1179,6 +1222,7 @@
           'خدمات وصيانة': 'Services & Maintenance',
           'مطارات': 'Airports',
           'إيجار سيارات': 'Car Rental',
+          'محطات الوقود': 'Gas Stations',
           'طوارئ': 'Emergency'
         }
       }
@@ -1614,6 +1658,7 @@
     }
 
     function populateDistrictSelects() {
+      rebuildDistrictsList();
       const tr = t();
       const filterSel = document.getElementById('districtFilter');
       const prevFilter = filterSel.value || 'الكل';
@@ -1672,6 +1717,7 @@
       document.getElementById('optServices').textContent = tr.catOptions['خدمات وصيانة'];
       document.getElementById('optAirports').textContent = tr.catOptions['مطارات'];
       document.getElementById('optCarRental').textContent = tr.catOptions['إيجار سيارات'];
+      document.getElementById('optGasStations').textContent = tr.catOptions['محطات الوقود'];
       document.getElementById('optEmergency').textContent = tr.catOptions['طوارئ'];
       document.getElementById('jobTypeLabel').textContent = tr.jobTypeLabel;
       document.getElementById('optHiring').textContent = tr.optHiring;
@@ -1712,7 +1758,7 @@
 
     function renderCategories() {
       const tr = t();
-      const keys = ['الكل', 'مطاعم وكافيهات', 'تموينات ومتاجر', 'مدارس', 'وظائف', 'إيجارات', 'شركات ومؤسسات', 'مستشفيات وعيادات وصيدليات', 'خدمات وصيانة', 'مطارات', 'إيجار سيارات', 'طوارئ'];
+      const keys = ['الكل', 'محطات الوقود', 'مطاعم وكافيهات', 'تموينات ومتاجر', 'مدارس', 'وظائف', 'إيجارات', 'شركات ومؤسسات', 'مستشفيات وعيادات وصيدليات', 'خدمات وصيانة', 'مطارات', 'إيجار سيارات', 'طوارئ'];
       document.getElementById('categoriesContainer').innerHTML = keys.map(key => {
         const isActive = currentCategory === key ? 'active' : '';
         const isEmergency = key === 'طوارئ' ? 'emergency-tab' : '';
@@ -1750,7 +1796,7 @@
     }
 
     function exportDataJSON() {
-      const payload = JSON.stringify({ places, visitorStats }, null, 2);
+      const payload = JSON.stringify({ places, visitorStats, customDistricts }, null, 2);
       const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -1779,8 +1825,13 @@
               visitorStats = parsed.visitorStats;
               localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(visitorStats));
             }
+            if (Array.isArray(parsed.customDistricts)) {
+              customDistricts = [...new Set([...customDistricts, ...parsed.customDistricts])];
+              localStorage.setItem(CUSTOM_DISTRICTS_KEY, JSON.stringify(customDistricts));
+            }
           } else { alert(tr.importInvalid); return; }
           savePlaces();
+          populateDistrictSelects();
           if (window.cloudSync && window.cloudSync.replaceAllPlaces) {
             await window.cloudSync.replaceAllPlaces(places);
           }
@@ -1864,7 +1915,7 @@
       const tr = t();
       const toggleBtn = document.getElementById('adminToggleBtn');
       const displayVal = isAdmin ? "inline-block" : "none";
-      ['adminStatsBtn', 'adminAddBtn', 'adminExportBtn', 'adminImportBtn', 'adminPassBtn', 'adminBadgeText']
+      ['adminStatsBtn', 'adminAddBtn', 'adminDistrictNavBtn', 'adminAddDistrictBtn', 'adminExportBtn', 'adminImportBtn', 'adminPassBtn', 'adminBadgeText']
         .forEach(id => { document.getElementById(id).style.display = displayVal; });
       if (isAdmin) { toggleBtn.textContent = tr.adminLogout; toggleBtn.classList.add('logged-in'); }
       else { toggleBtn.textContent = tr.adminLogin; toggleBtn.classList.remove('logged-in'); }
@@ -1876,6 +1927,37 @@
     }
 
     function closePasswordModal() { document.getElementById('passwordModal').classList.remove('open'); }
+
+    function openAddDistrictModal() {
+      if (!isAdmin) return;
+      document.getElementById('newDistrictNameInput').value = '';
+      document.getElementById('districtModal').classList.add('open');
+      setTimeout(() => document.getElementById('newDistrictNameInput').focus(), 50);
+    }
+
+    function closeDistrictModal() {
+      document.getElementById('districtModal').classList.remove('open');
+    }
+
+    async function saveNewDistrict(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const name = document.getElementById('newDistrictNameInput').value.trim();
+      if (!name) return;
+      if (!customDistricts.includes(name) && !defaultJeddahDistricts.includes(name)) {
+        customDistricts.push(name);
+        localStorage.setItem(CUSTOM_DISTRICTS_KEY, JSON.stringify(customDistricts));
+        if (window.cloudSync && window.cloudSync.saveCustomDistricts) {
+          await window.cloudSync.saveCustomDistricts(customDistricts);
+        }
+      }
+      rebuildDistrictsList();
+      populateDistrictSelects();
+      document.getElementById('districtFilter').value = name;
+      closeDistrictModal();
+      renderDirectory();
+      alert(currentLang === 'ar' ? `تمت إضافة حي "${name}" بنجاح.` : `District "${name}" added successfully.`);
+    }
 
     function changeAdminPassword(e) {
       e.preventDefault();
