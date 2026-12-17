@@ -2384,22 +2384,8 @@
           batch.set(doc(placesCol, String(item.id)), item);
         });
         await batch.commit();
-      },
-      async saveCustomDistricts(list) {
-        await setDoc(districtsDocRef, { list: Array.isArray(list) ? list : [] }, { merge: true });
       }
     };
-
-    onSnapshot(districtsDocRef, (docSnap) => {
-      if (docSnap.exists() && Array.isArray(docSnap.data().list)) {
-        customDistricts = [...new Set([...customDistricts, ...docSnap.data().list])];
-        localStorage.setItem(CUSTOM_DISTRICTS_KEY, JSON.stringify(customDistricts));
-        populateDistrictSelects();
-        renderDirectory();
-      }
-    }, (err) => {
-      console.warn("Firestore districts listener error:", err);
-      });
 
     onSnapshot(placesCol, (snapshot) => {
       if (snapshot.empty) return;
